@@ -129,6 +129,13 @@ def depth(address: Address) -> int:
     return d
 
 
+def block_index(n: int) -> int:
+    """The index j of the odd n != 1 in its parent's block, counted from the header (j = 0),
+    inactive entries included: (v - first exponent) / 2. In base 4, j is the number of letters 1
+    that follow the header word (Proposition 7.4 of the paper)."""
+    return (exponent_of(n) - first_exponent(parent_of(n))) // 2
+
+
 def roots() -> Iterator[Address]:
     """Addresses for separate contexts: the active children of the root, (1, 4), (1, 8), (1, 10),
     (1, 14), ... with the values 5, 85, 341, 5461, ..."""

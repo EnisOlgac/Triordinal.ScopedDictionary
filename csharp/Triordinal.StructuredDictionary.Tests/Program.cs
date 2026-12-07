@@ -290,5 +290,118 @@ for (int seed = 0; seed < 30; seed++)
     }
 }
 
+// ---- model interface ----------------------------------------------------------------------------
+
+static List<int> ToyTokenize(string text) =>
+    text.Split(new[] { ' ', '\t', '\n', '\r', '\f' }, StringSplitOptions.RemoveEmptyEntries)
+        .Select(w => w.Sum(ch => (int)ch) % 50000).ToList();
+
+// mask and positions against their definition
+for (int seed = 0; seed < 25; seed++)
+{
+    var rnd = new Random(seed);
+    var sd = new StructuredDictionary();
+    var all = new List<BigInteger> { sd.OpenContext(), sd.OpenContext() };
+    for (int i = 0; i < 60; i++)
+    {
+        var words = string.Join(" ", Enumerable.Range(0, rnd.Next(4)).Select(_ => $"w{rnd.Next(9)}"));
+        all.Add(sd.Add(all[rnd.Next(all.Count)], new Dictionary<int, object?> { [1] = words }));
+    }
+    for (int i = 0; i < 10; i++)
+    {
+        var t = all[2 + rnd.Next(all.Count - 2)]; var p = all[rnd.Next(all.Count)];
+        if (t != p && !sd.IsAncestor(t, p)) sd.Move(t, p);
+    }
+    var sel = all.OrderBy(_ => rnd.Next()).Take(1 + rnd.Next(all.Count - 1)).ToList();
+    var header = new List<int> { 1, 2, 3 }.Take(rnd.Next(4)).ToList();
+    var view = Model.BuildView(sd, sel, ToyTokenize, header).WithTail(new[] { 7, 8 });
+    var selSet = new HashSet<BigInteger>(sel);
+    Check(view.Segments.Select(x => x.Token).SequenceEqual(sd.ReadingOrder().Where(selSet.Contains)), "segments in reading order");
+    int L = view.InputIds.Count;
+    var mask = view.TokenMask();
+    for (int i = 0; i < L; i++)
+        for (int j = 0; j < L; j++)
+        {
+            int si = view.SegmentOf[i], sj = view.SegmentOf[j];
+            bool want = j <= i && (si == ModelView.Header || si == ModelView.Tail || sj == ModelView.Header
+                || (sj != ModelView.Tail && (sj == si || sd.IsAncestor(view.Segments[sj].Token, view.Segments[si].Token))));
+            if (mask[i, j] != want) { Check(false, $"mask seed {seed} ({i},{j})"); goto nextSeed; }
+        }
+    for (int i = 0; i < view.Segments.Count; i++)
+    {
+        var s = view.Segments[i];
+        var anc = Enumerable.Range(0, view.Segments.Count).Where(k => sd.IsAncestor(view.Segments[k].Token, s.Token)).ToList();
+        Check(s.Position == header.Count + anc.Sum(k => view.Segments[k].Length) && s.Depth == anc.Count, "segment position");
+        Check(view.Positions.Skip(s.Start).Take(s.Length).SequenceEqual(Enumerable.Range(s.Position, s.Length)), "token positions");
+        Check(view.Visible(i).SequenceEqual(anc.Append(i).OrderBy(k => k)), "visible segments");
+    }
+    {
+        int end = view.Segments.Select(x => x.Position + x.Length).Append(header.Count).Max();
+        Check(view.Positions.Skip(view.TailStart).SequenceEqual(new[] { end, end + 1 }), "tail positions");
+    }
+    nextSeed:;
+}
+
+// CTG coordinates come from the id
+{
+    var sd = new StructuredDictionary();
+    var c = sd.OpenContext();
+    var ta = sd.Add(c, new Dictionary<int, object?> { [1] = "a" });
+    var tb = sd.Add(ta, new Dictionary<int, object?> { [1] = "b" });
+    var x = sd.Add(tb, new Dictionary<int, object?> { [1] = "x" });
+    var before = Model.BuildView(sd, new[] { c, ta, tb, x }, ToyTokenize).Segments[^1];
+    sd.Move(x, c);
+    var after = Model.BuildView(sd, new[] { c, ta, tb, x }, ToyTokenize).Segments[^1];
+    Check(before.Depth == 3 && after.Depth == 1 && before.BirthDepth == 3 && after.BirthDepth == 3
+          && before.BlockIndex == after.BlockIndex && after.BlockIndex == Ctg.BlockIndex(x), "birth coordinates");
+}
+
+// the cache signature of every token is the same in another dictionary and another selection
+{
+    var dir = new DirectoryInfo(AppContext.BaseDirectory);
+    while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data", "golden.json")))
+        dir = dir.Parent;
+    if (dir is not null)
+    {
+        var dataDir = Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data");
+        string Read(string f) => File.ReadAllText(Path.Combine(dataDir, f));
+        var alone = HtmlFrontEnd.Parse(Read("Test.3.html"), context: 4);
+        var other = new StructuredDictionary();
+        HtmlFrontEnd.Parse(Read("Test.1.html"), other, 0);
+        HtmlFrontEnd.Parse(Read("Test.4.html"), other, 2);
+        var merged = HtmlFrontEnd.Parse(Read("Test.3.html"), other, 4);
+        Check(alone.Tokens().SequenceEqual(merged.Tokens()), "equal ids in another dictionary");
+        var header = ToyTokenize("you answer questions about the page");
+        var full = Model.BuildView(alone.Sd, alone.Tokens(), ToyTokenize, header);
+
+        static string Signature(ModelView v, BigInteger token)
+        {
+            int i = v.Segments.FindIndex(s => s.Token == token);
+            return string.Join(" | ", v.Visible(i).Select(k =>
+            {
+                var s = v.Segments[k];
+                return $"{s.Token}: {string.Join(",", v.InputIds.Skip(s.Start).Take(s.Length))} @ {string.Join(",", v.Positions.Skip(s.Start).Take(s.Length))}";
+            }));
+        }
+
+        foreach (var t in alone.Tokens())
+        {
+            var part = Model.BuildView(merged.Sd, Model.Scope(merged.Sd, t), ToyTokenize, header);
+            Check(Signature(full, t) == Signature(part, t), $"cache signature of {t}");
+        }
+
+        // selections
+        var doc = HtmlFrontEnd.Parse(Read("Test.3.html"));
+        var article = doc.Tokens().First(t => doc.Tag(t) == "article");
+        var h1 = doc.Tokens().First(t => doc.Tag(t) == "h1");
+        Check(string.Join(",", Model.Path(doc.Sd, h1).Select(doc.Tag)) == "root,html,body,main,article,h1", "path");
+        Check(string.Join(",", Model.Scope(doc.Sd, article).Select(doc.Tag)) == "root,html,body,main,article,h1,p,p", "scope");
+        var sv = Model.BuildView(doc.Sd, Model.Scope(doc.Sd, article), ToyTokenize);
+        var p1 = sv.Segments[^2]; var p2 = sv.Segments[^1];
+        Check(sv.Segments[p2.Parent!.Value].Token == article && p1.Position == p2.Position
+              && !sv.Visible(sv.Segments.Count - 1).Contains(sv.Segments.Count - 2), "siblings share a start and do not see each other");
+    }
+}
+
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} failures");
 return failures == 0 ? 0 : 1;

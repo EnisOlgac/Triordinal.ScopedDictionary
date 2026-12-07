@@ -69,6 +69,11 @@ public static class Ctg
         return v;
     }
 
+    /// <summary>The index j of n in its parent's block, counted from the header (j = 0),
+    /// inactive entries included: (v − first exponent) / 2; in base 4 the number of letters 1
+    /// after the header word.</summary>
+    public static int BlockIndex(BigInteger n) => (ExponentOf(n) - FirstExponent(ParentOf(n))) / 2;
+
     /// <summary>Roots of separate contexts: (1, 4), (1, 8), (1, 10), (1, 14), … with the values
     /// 5, 85, 341, 5461, …</summary>
     public static IEnumerable<Address> Roots()

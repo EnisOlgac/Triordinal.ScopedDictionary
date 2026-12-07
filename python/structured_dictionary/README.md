@@ -26,6 +26,13 @@ from triordinal.structured_dictionary.html import parse_html
 doc = parse_html('<html><body><div id="main"><p>Hello <b>world</b></p></div></body></html>')
 main = doc.find_by_id("main")        # 11
 doc.text(doc.sd.children(main)[0])   # "hello <b>world</b>"
+
+from triordinal.structured_dictionary.model import build_view, scope
+
+view = build_view(doc.sd, scope(doc.sd, main), tokenize)   # tokenize: text -> list of ids
+view.input_ids, view.positions       # for the model
+view.allowed(a, b)                   # may model token a attend to model token b
+view.cache_keys                      # the ids of the segments
 ```
 
 License: AGPL-3.0, or a commercial license from the author (see the repository).

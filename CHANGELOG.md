@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- Model interface (Python `model.build_view`, C# `Model.BuildView`): a selection of tokens as the
+  input of a language model—model token ids (any tokenizer; optional header and tail), the
+  attention rule (causal; a segment sees the header, its selected ancestors and itself),
+  tree positions (a segment starts after its nearest selected ancestor's span), and per segment
+  its id as cache key, its depth, and the CTG coordinates from the id (birth depth, block index).
+  Selections `scope` and `path`. Plain lists, no numpy or torch.
+- Identical to structctx: on all 13 structctx data sets the token sequence, mask and positions
+  equal structctx's tree_mask and tree_positions (tools/check_structctx.py).
+- Cache property tested: a token's visible segments, model tokens and positions are the same in
+  another dictionary where its context was built among other contexts, and in another selection.
+- Address layer: `block_index` (C# `Ctg.BlockIndex`), the paper's j.
 - HTML front end (Python `parse_html`, C# `HtmlFrontEnd.Parse`): a document becomes a context of a StructuredDictionary,
   a port of Enis Olgac's Structured.Dictionary parser—structural tags become tokens, inline tags
   stay in the text, void tags are tokens without children, implicit closing as in the original;

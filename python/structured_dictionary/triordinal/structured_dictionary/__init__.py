@@ -10,6 +10,7 @@ from triordinal.structured_dictionary.address import (
     ROOT,
     Address,
     address_of,
+    block_index,
     cell,
     child_of,
     children_exponents,
@@ -25,7 +26,7 @@ from triordinal.structured_dictionary.address import (
 )
 from triordinal.structured_dictionary.dictionary import StructuredDictionary
 
-__all__ = ["StructuredDictionary", "ROOT", "Address", "address_of", "cell", "child_of",
+__all__ = ["StructuredDictionary", "ROOT", "Address", "address_of", "block_index", "cell", "child_of",
            "children_exponents", "decode", "depth", "exponent_of", "first_exponent", "is_active",
            "next_exponent", "parent_of", "roots", "value"]
 __version__ = "0.2.0"

@@ -11,6 +11,11 @@ StructuredDictionary gives every token of a context an identity in the Canonical
 - **Pillars.** The even integers 2^e·v above a token v hold what belongs to it (text, attributes,
   other data); an integer t decodes as v = t >> tzcnt(t), e = tzcnt(t).
 - **Structure.** Containment, reading order, moves and common ancestors come from Triordinal DTree.
+- **Model interface.** A selection of tokens becomes the input of a language model: model token
+  ids, an attention rule in which each token sees only its ancestors, and tree positions that
+  depend on the ancestry alone—so the cached keys and values of a token, stored under its id, are
+  valid in every context that contains its ancestors. Identical to the masks and positions of the
+  structctx experiments.
 
 Status: pre-release. Version 0.2.0: the address layer and the dictionary, in Python and C#.
 
