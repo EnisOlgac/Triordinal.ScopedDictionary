@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "triordinal-structured-dictionary"
-version = "0.1.0"
+version = "0.2.0"
 description = "StructuredDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree"
 readme = "README.md"
 requires-python = ">=3.10"

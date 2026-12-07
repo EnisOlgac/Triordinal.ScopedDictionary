@@ -67,5 +67,167 @@ Throws(() => Ctg.ChildOf(5, 2), "odd exponents only for 5");
 Throws(() => Ctg.ChildOf(1, 2), "the excluded self-loop");
 Throws(() => Ctg.ParentOf(1), "the root has no parent");
 
+// ---- StructuredDictionary ----------------------------------------------------------------
+
+// contexts
+{
+    var sd = new StructuredDictionary();
+    Check(sd.OpenContext() == 5 && sd.OpenContext() == 85 && sd.OpenContext() == 341, "contexts 5, 85, 341");
+    var sd2 = new StructuredDictionary();
+    Check(sd2.OpenContext(2) == 341 && sd2.OpenContext() == 5461, "context numbers");
+    try { sd2.OpenContext(2); Check(false, "context opened twice"); } catch (ArgumentException) { }
+}
+
+// Structured.Dictionary's example: html 13 under 5, body 17, h1 11, 181, 725
+{
+    var sd = new StructuredDictionary();
+    var doc = sd.OpenContext();
+    var html = sd.Add(doc, new Dictionary<int, object?> { [1] = "html" });
+    var body = sd.Add(html, new Dictionary<int, object?> { [1] = "body" });
+    var h1s = Enumerable.Range(0, 3).Select(_ => sd.Add(body, new Dictionary<int, object?> { [1] = "h1" })).ToList();
+    Check(doc == 5 && html == 13 && body == 17 && string.Join(",", h1s) == "11,181,725", "Structured.Dictionary ids");
+    Check(sd.Cells(body).Count == 1 && (string?)sd.Cells(body)[34] == "body", "cells of body");
+    Check((string?)sd[22] == "h1", "cell 22");
+    try { _ = sd[17]; Check(false, "odd integer is not a cell"); } catch (KeyNotFoundException) { }
+}
+
+// inherited lookup, moves keep ids
+{
+    var sd = new StructuredDictionary();
+    var c = sd.OpenContext();
+    var ta = sd.Add(c);
+    var b = sd.Add(ta);
+    var x = sd.Add(b);
+    sd.Define(c, "owner", "Harbor");
+    sd.Define(b, "owner", "Atlas");
+    Check((string?)sd.Lookup(x, "owner") == "Atlas" && sd.DefinedAt(x, "owner") == b, "lookup at b");
+    Check((string?)sd.Lookup(ta, "owner") == "Harbor", "lookup at c");
+    Check(!sd.TryLookup(ta, "nothing", out _), "nothing defined");
+    sd.Move(x, ta);
+    Check((string?)sd.Lookup(x, "owner") == "Harbor" && sd.BirthParent(x) == b && sd.Parent(x) == ta, "lookup after move");
+}
+
+// a reopened context does not reuse ids
+{
+    var sd = new StructuredDictionary();
+    var c = sd.OpenContext(0);
+    var first = Enumerable.Range(0, 3).Select(_ => sd.Add(c)).ToList();
+    sd.Delete(c);
+    Check(sd.OpenContext(0) == c, "reopen context 0");
+    var again = Enumerable.Range(0, 3).Select(_ => sd.Add(c)).ToList();
+    Check(!first.Intersect(again).Any(), "no reuse after reopening");
+}
+
+// random operations against a model
+for (int seed = 0; seed < 30; seed++)
+{
+    var rnd = new Random(seed);
+    var sd = new StructuredDictionary();
+    var contexts = new List<BigInteger>();
+    var parent = new Dictionary<BigInteger, BigInteger?>();
+    var kids = new Dictionary<BigInteger, List<BigInteger>>();
+    var defs = new Dictionary<BigInteger, Dictionary<string, object?>>();
+    var born = new Dictionary<BigInteger, BigInteger>();
+    var ever = new HashSet<BigInteger>();
+
+    List<BigInteger> Sub(BigInteger t)
+    {
+        var o = new List<BigInteger> { t };
+        foreach (var k in kids[t]) o.AddRange(Sub(k));
+        return o;
+    }
+    List<BigInteger> Anc(BigInteger t)
+    {
+        var o = new List<BigInteger>();
+        for (BigInteger? y = t; y is not null; y = parent[y.Value]) o.Add(y.Value);
+        return o;
+    }
+    void Make(BigInteger t, BigInteger? p, int at = -1)
+    {
+        parent[t] = p; kids[t] = new(); defs[t] = new();
+        if (p is null) contexts.Add(t);
+        else if (at < 0) kids[p.Value].Add(t);
+        else kids[p.Value].Insert(at, t);
+        Check(!ever.Contains(t) && Ctg.IsActive(t) && Ctg.ParentOf(t) == born[t] && Address.Of(t).Value == t, $"new id {t}");
+        ever.Add(t);
+    }
+
+    for (int step = 0; step < 300; step++)
+    {
+        var tokens = parent.Keys.ToList();
+        var nonctx = tokens.Where(t => parent[t] is not null).ToList();
+        double r = rnd.NextDouble();
+        if (tokens.Count == 0 || r < 0.04) { var t = sd.OpenContext(); born[t] = 1; Make(t, null); }
+        else if (r < 0.45) { var p = tokens[rnd.Next(tokens.Count)]; var t = sd.Add(p); born[t] = p; Make(t, p); }
+        else if (r < 0.55 && nonctx.Count > 0)
+        {
+            var s = nonctx[rnd.Next(nonctx.Count)]; var p = parent[s]!.Value;
+            var t = sd.AddAfter(s); born[t] = p; Make(t, p, kids[p].IndexOf(s) + 1);
+        }
+        else if (r < 0.62 && nonctx.Count > 0)
+        {
+            var s = nonctx[rnd.Next(nonctx.Count)]; var p = parent[s]!.Value;
+            var t = sd.AddBefore(s); born[t] = p; Make(t, p, kids[p].IndexOf(s));
+        }
+        else if (r < 0.72 && nonctx.Count > 0)
+        {
+            var t = nonctx[rnd.Next(nonctx.Count)]; var p = tokens[rnd.Next(tokens.Count)];
+            if (Sub(t).Contains(p))
+            {
+                try { sd.Move(t, p); Check(false, "move into own subtree"); } catch (ArgumentException) { }
+            }
+            else { sd.Move(t, p); kids[parent[t]!.Value].Remove(t); kids[p].Add(t); parent[t] = p; }
+        }
+        else if (r < 0.78)
+        {
+            var pool = nonctx.Count > 0 && rnd.NextDouble() < 0.9 ? nonctx : tokens;
+            var t = pool[rnd.Next(pool.Count)];
+            var gone = Sub(t);
+            Check(sd.Delete(t).SequenceEqual(gone), "delete returns the subtree");
+            if (parent[t] is null) contexts.Remove(t); else kids[parent[t]!.Value].Remove(t);
+            foreach (var g in gone) { parent.Remove(g); kids.Remove(g); defs.Remove(g); }
+        }
+        else
+        {
+            var t = tokens[rnd.Next(tokens.Count)]; var name = $"n{rnd.Next(5)}";
+            sd.Define(t, name, step); defs[t][name] = step;
+        }
+
+        if (step % 10 != 0 && step != 299) continue;
+        var order = contexts.SelectMany(Sub).ToList();
+        Check(sd.ReadingOrder().SequenceEqual(order), $"reading order, seed {seed} step {step}");
+        Check(sd.Contexts.SequenceEqual(contexts) && sd.Count == parent.Count, "contexts and count");
+        foreach (var t in parent.Keys)
+        {
+            var anc = Anc(t);
+            Check(sd.Parent(t) == parent[t] && sd.Children(t).SequenceEqual(kids[t]), "parent and children");
+            Check(sd.ContextOf(t) == anc[^1] && sd.Depth(t) == anc.Count - 1, "context and depth");
+            for (int i = 0; i < 5; i++)
+            {
+                var name = $"n{i}";
+                var at = anc.FirstOrDefault(y => defs[y].ContainsKey(name), BigInteger.Zero);
+                bool found = sd.TryLookup(t, name, out var got);
+                Check(found == (at != 0) && (!found || Equals(got, defs[at][name])), "lookup");
+            }
+        }
+        var all = parent.Keys.ToList();
+        if (all.Count == 0) continue;
+        for (int i = 0; i < 50; i++)
+        {
+            var u = all[rnd.Next(all.Count)]; var v = all[rnd.Next(all.Count)];
+            Check(sd.IsAncestor(u, v) == (u != v && Anc(v).Contains(u)), "is ancestor");
+        }
+        foreach (int k in new[] { 1, 2, 5 })
+            for (int i = 0; i < 20; i++)
+            {
+                var group = Enumerable.Range(0, k).Select(_ => all[rnd.Next(all.Count)]).ToList();
+                var common = new HashSet<BigInteger>(Anc(group[0]));
+                foreach (var g in group.Skip(1)) common.IntersectWith(Anc(g));
+                BigInteger? want = Anc(group[0]).Where(common.Contains).Select(y => (BigInteger?)y).FirstOrDefault();
+                Check(sd.CommonAncestor(group) == want, "common ancestor");
+            }
+    }
+}
+
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} failures");
 return failures == 0 ? 0 : 1;

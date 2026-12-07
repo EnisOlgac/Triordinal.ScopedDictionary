@@ -12,7 +12,20 @@ StructuredDictionary gives every token of a context an identity in the Canonical
   other data); an integer t decodes as v = t >> tzcnt(t), e = tzcnt(t).
 - **Structure.** Containment, reading order, moves and common ancestors come from Triordinal DTree.
 
-Status: pre-release. Version 0.1.0 contains the address layer (Python; C# in progress).
+Status: pre-release. Version 0.2.0: the address layer and the dictionary, in Python and C#.
+
+```python
+from triordinal.structured_dictionary import StructuredDictionary
+
+sd = StructuredDictionary()
+doc = sd.open_context()                  # 5: context number 0, the same id in every instance
+html = sd.add(doc, {1: "html"})          # 13, its text in cell 1: the integer 26
+body = sd.add(html, {1: "body"})         # 17
+sd.define(doc, "lang", "en")
+sd.lookup(body, "lang")                  # "en": inherited from the nearest ancestor that defines it
+sd.common_ancestor([html, body])         # 13
+sd[34]                                   # "body": cell 1 of 17
+```
 
 ## Packages
 

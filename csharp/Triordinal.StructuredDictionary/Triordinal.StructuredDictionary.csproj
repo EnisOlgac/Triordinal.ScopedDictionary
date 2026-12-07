@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Triordinal.StructuredDictionary</RootNamespace>
     <AssemblyName>Triordinal.StructuredDictionary</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Enis Olgac</Authors>
     <Description>StructuredDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree.</Description>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
