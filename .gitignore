@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# C#
+bin/
+obj/
+.vs/
+*.user
