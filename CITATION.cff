@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Triordinal.StructuredDictionary: CTG Addresses for Tokens with the Structure Kept by Triordinal DTree"
+type: software
+authors:
+  - family-names: Olgac
+    given-names: Enis
+    email: enis@digraphs.info
+    orcid: "https://orcid.org/0009-0009-7560-6107"
+repository-code: "https://github.com/EnisOlgac/Triordinal.StructuredDictionary"
+license: AGPL-3.0-only
+version: "0.1.0"
+keywords:
+  - structured context
+  - canonical triple-graph
+  - addressing
+  - directed tree
+  - Python
+  - C#
+references:
+  - type: article
+    title: "The Canonical Triple-Graph: A Structural Organization of the Positive Integers"
+    authors:
+      - family-names: Olgac
+        given-names: Enis
+    year: 2026
+    doi: "10.5281/zenodo.17909390"
+    notes: "Preprint, Zenodo"
+  - type: software
+    title: "Triordinal—Topology and Structure of Directed Trees and Graphs: An Incremental Encoding"
+    authors:
+      - family-names: Olgac
+        given-names: Enis
+    doi: "10.5281/zenodo.23760809"

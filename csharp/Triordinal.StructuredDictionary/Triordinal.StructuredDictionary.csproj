@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Triordinal.StructuredDictionary</RootNamespace>
+    <AssemblyName>Triordinal.StructuredDictionary</AssemblyName>
+    <Version>0.1.0</Version>
+    <Authors>Enis Olgac</Authors>
+    <Description>StructuredDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree.</Description>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- NuGet package -->
+    <PackageId>Triordinal.StructuredDictionary</PackageId>
+    <Title>Triordinal.StructuredDictionary</Title>
+    <PackageTags>structured-context;canonical-triple-graph;addressing;tokens;directed-tree;data-structure</PackageTags>
+    <PackageProjectUrl>https://github.com/EnisOlgac/Triordinal.StructuredDictionary</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/EnisOlgac/Triordinal.StructuredDictionary</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Copyright>Copyright (c) Enis Olgac</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Triordinal.DTree" Version="3.1.0" />
+  </ItemGroup>
+
+</Project>
