@@ -1,0 +1,615 @@
+{
+ "Test.1.html": {
+  "q1": [
+   5,
+   13,
+   17,
+   11,
+   181,
+   725
+  ],
+  "tokens": [
+   {
+    "id": 5,
+    "parent": null,
+    "tag": "root",
+    "cells": {}
+   },
+   {
+    "id": 13,
+    "parent": 5,
+    "tag": "html",
+    "cells": {}
+   },
+   {
+    "id": 17,
+    "parent": 13,
+    "tag": "body",
+    "cells": {}
+   },
+   {
+    "id": 11,
+    "parent": 17,
+    "tag": "h1",
+    "cells": {
+     "22": "test1"
+    }
+   },
+   {
+    "id": 181,
+    "parent": 17,
+    "tag": "h1",
+    "cells": {
+     "362": "test2"
+    }
+   },
+   {
+    "id": 725,
+    "parent": 17,
+    "tag": "h1",
+    "cells": {
+     "1450": "test3"
+    }
+   }
+  ],
+  "xref": {}
+ },
+ "Test.2.html": {
+  "q1": [
+   5,
+   13,
+   17,
+   11,
+   181,
+   725,
+   277,
+   1477,
+   5909
+  ],
+  "tokens": [
+   {
+    "id": 5,
+    "parent": null,
+    "tag": "root",
+    "cells": {}
+   },
+   {
+    "id": 13,
+    "parent": 5,
+    "tag": "html",
+    "cells": {}
+   },
+   {
+    "id": 17,
+    "parent": 13,
+    "tag": "body",
+    "cells": {}
+   },
+   {
+    "id": 11,
+    "parent": 17,
+    "tag": "h1",
+    "cells": {
+     "22": "test1"
+    }
+   },
+   {
+    "id": 181,
+    "parent": 17,
+    "tag": "h1",
+    "cells": {
+     "362": "test3"
+    }
+   },
+   {
+    "id": 725,
+    "parent": 17,
+    "tag": "h1",
+    "cells": {
+     "1450": "test5"
+    }
+   },
+   {
+    "id": 277,
+    "parent": 13,
+    "tag": "body",
+    "cells": {}
+   },
+   {
+    "id": 1477,
+    "parent": 277,
+    "tag": "h1",
+    "cells": {
+     "2954": "test2"
+    }
+   },
+   {
+    "id": 5909,
+    "parent": 277,
+    "tag": "h1",
+    "cells": {
+     "11818": "test4"
+    }
+   }
+  ],
+  "xref": {}
+ },
+ "Test.3.html": {
+  "q1": [
+   5,
+   13,
+   17,
+   11,
+   277,
+   1477,
+   1969,
+   10501,
+   56005,
+   224021,
+   3584341,
+   5909,
+   15757,
+   84037,
+   336149,
+   5378389,
+   63029,
+   42019,
+   168077,
+   112051,
+   448205,
+   94549,
+   126065
+  ],
+  "tokens": [
+   {
+    "id": 5,
+    "parent": null,
+    "tag": "root",
+    "cells": {}
+   },
+   {
+    "id": 13,
+    "parent": 5,
+    "tag": "html",
+    "cells": {}
+   },
+   {
+    "id": 17,
+    "parent": 13,
+    "tag": "head",
+    "cells": {}
+   },
+   {
+    "id": 11,
+    "parent": 17,
+    "tag": "title",
+    "cells": {
+     "22": "sample page"
+    }
+   },
+   {
+    "id": 277,
+    "parent": 13,
+    "tag": "body",
+    "cells": {}
+   },
+   {
+    "id": 1477,
+    "parent": 277,
+    "tag": "header",
+    "cells": {}
+   },
+   {
+    "id": 1969,
+    "parent": 1477,
+    "tag": "nav",
+    "cells": {}
+   },
+   {
+    "id": 10501,
+    "parent": 1969,
+    "tag": "ul",
+    "cells": {}
+   },
+   {
+    "id": 56005,
+    "parent": 10501,
+    "tag": "li",
+    "cells": {
+     "112010": "<a>home</a>"
+    }
+   },
+   {
+    "id": 224021,
+    "parent": 10501,
+    "tag": "li",
+    "cells": {
+     "448042": "<a>about</a>"
+    }
+   },
+   {
+    "id": 3584341,
+    "parent": 10501,
+    "tag": "li",
+    "cells": {
+     "7168682": "<a>contact</a>"
+    }
+   },
+   {
+    "id": 5909,
+    "parent": 277,
+    "tag": "main",
+    "cells": {}
+   },
+   {
+    "id": 15757,
+    "parent": 5909,
+    "tag": "article",
+    "cells": {}
+   },
+   {
+    "id": 84037,
+    "parent": 15757,
+    "tag": "h1",
+    "cells": {
+     "168074": "welcome"
+    }
+   },
+   {
+    "id": 336149,
+    "parent": 15757,
+    "tag": "p",
+    "cells": {
+     "672298": "first paragraph with <strong>bold</strong> text."
+    }
+   },
+   {
+    "id": 5378389,
+    "parent": 15757,
+    "tag": "p",
+    "cells": {
+     "10756778": "second paragraph with <em>italic</em> text."
+    }
+   },
+   {
+    "id": 63029,
+    "parent": 5909,
+    "tag": "aside",
+    "cells": {}
+   },
+   {
+    "id": 42019,
+    "parent": 63029,
+    "tag": "h2",
+    "cells": {
+     "84038": "sidebar"
+    }
+   },
+   {
+    "id": 168077,
+    "parent": 63029,
+    "tag": "ul",
+    "cells": {}
+   },
+   {
+    "id": 112051,
+    "parent": 168077,
+    "tag": "li",
+    "cells": {
+     "224102": "item 1"
+    }
+   },
+   {
+    "id": 448205,
+    "parent": 168077,
+    "tag": "li",
+    "cells": {
+     "896410": "item 2"
+    }
+   },
+   {
+    "id": 94549,
+    "parent": 277,
+    "tag": "footer",
+    "cells": {}
+   },
+   {
+    "id": 126065,
+    "parent": 94549,
+    "tag": "p",
+    "cells": {
+     "252130": "copyright 2025"
+    }
+   }
+  ],
+  "xref": {}
+ },
+ "Test.4.html": {
+  "q1": [
+   5,
+   13,
+   17,
+   11,
+   181,
+   277,
+   1477,
+   1969,
+   7877,
+   5251,
+   21005,
+   14003,
+   224053,
+   896213,
+   336085,
+   1344341,
+   896227,
+   4779877,
+   19119509,
+   3584909,
+   2389939,
+   9559757,
+   21509461,
+   28679281,
+   114717125,
+   1835474005,
+   7341896021,
+   5909,
+   15757
+  ],
+  "tokens": [
+   {
+    "id": 5,
+    "parent": null,
+    "tag": "root",
+    "cells": {
+     "10": "before the document."
+    }
+   },
+   {
+    "id": 13,
+    "parent": 5,
+    "tag": "html",
+    "cells": {
+     "52": "lang/en"
+    }
+   },
+   {
+    "id": 17,
+    "parent": 13,
+    "tag": "head",
+    "cells": {}
+   },
+   {
+    "id": 11,
+    "parent": 17,
+    "tag": "meta",
+    "cells": {
+     "44": "charset/utf-8"
+    }
+   },
+   {
+    "id": 181,
+    "parent": 17,
+    "tag": "title",
+    "cells": {
+     "362": "fourth & last"
+    }
+   },
+   {
+    "id": 277,
+    "parent": 13,
+    "tag": "body",
+    "cells": {
+     "1108": "class/page"
+    }
+   },
+   {
+    "id": 1477,
+    "parent": 277,
+    "tag": "div",
+    "cells": {
+     "5908": "id/main",
+     "11816": "class/content wide"
+    }
+   },
+   {
+    "id": 1969,
+    "parent": 1477,
+    "tag": "p",
+    "cells": {
+     "3938": "open paragraph with <a>a <b>bold</b> link</a>"
+    }
+   },
+   {
+    "id": 7877,
+    "parent": 1477,
+    "tag": "p",
+    "cells": {
+     "15754": "second paragraph <closed> by the next oneafter a break"
+    }
+   },
+   {
+    "id": 5251,
+    "parent": 7877,
+    "tag": "br",
+    "cells": {}
+   },
+   {
+    "id": 21005,
+    "parent": 7877,
+    "tag": "ul",
+    "cells": {}
+   },
+   {
+    "id": 14003,
+    "parent": 21005,
+    "tag": "li",
+    "cells": {
+     "28006": "one",
+     "56012": "class/item"
+    }
+   },
+   {
+    "id": 224053,
+    "parent": 21005,
+    "tag": "li",
+    "cells": {
+     "448106": "two <span>inline</span>",
+     "896212": "class/item"
+    }
+   },
+   {
+    "id": 896213,
+    "parent": 21005,
+    "tag": "li",
+    "cells": {
+     "1792426": "three",
+     "3584852": "class/item",
+     "7169704": "data-x/"
+    }
+   },
+   {
+    "id": 336085,
+    "parent": 7877,
+    "tag": "img",
+    "cells": {
+     "1344340": "src/a.png",
+     "2688680": "alt/A picture"
+    }
+   },
+   {
+    "id": 1344341,
+    "parent": 7877,
+    "tag": "table",
+    "cells": {}
+   },
+   {
+    "id": 896227,
+    "parent": 1344341,
+    "tag": "tr",
+    "cells": {}
+   },
+   {
+    "id": 4779877,
+    "parent": 896227,
+    "tag": "td",
+    "cells": {
+     "9559754": "1"
+    }
+   },
+   {
+    "id": 19119509,
+    "parent": 896227,
+    "tag": "td",
+    "cells": {
+     "38239018": "2"
+    }
+   },
+   {
+    "id": 3584909,
+    "parent": 1344341,
+    "tag": "tr",
+    "cells": {}
+   },
+   {
+    "id": 2389939,
+    "parent": 3584909,
+    "tag": "th",
+    "cells": {
+     "4779878": "h"
+    }
+   },
+   {
+    "id": 9559757,
+    "parent": 3584909,
+    "tag": "td",
+    "cells": {
+     "19119514": "3"
+    }
+   },
+   {
+    "id": 21509461,
+    "parent": 7877,
+    "tag": "dl",
+    "cells": {}
+   },
+   {
+    "id": 28679281,
+    "parent": 21509461,
+    "tag": "dt",
+    "cells": {
+     "57358562": "term"
+    }
+   },
+   {
+    "id": 114717125,
+    "parent": 21509461,
+    "tag": "dd",
+    "cells": {
+     "229434250": "definition"
+    }
+   },
+   {
+    "id": 1835474005,
+    "parent": 21509461,
+    "tag": "dt",
+    "cells": {
+     "3670948010": "term 2"
+    }
+   },
+   {
+    "id": 7341896021,
+    "parent": 21509461,
+    "tag": "dd",
+    "cells": {
+     "14683792042": "definition 2"
+    }
+   },
+   {
+    "id": 5909,
+    "parent": 277,
+    "tag": "footer",
+    "cells": {}
+   },
+   {
+    "id": 15757,
+    "parent": 5909,
+    "tag": "p",
+    "cells": {
+     "31514": "copyright"
+    }
+   }
+  ],
+  "xref": {
+   "alt=A picture": [
+    336085
+   ],
+   "charset=utf-8": [
+    11
+   ],
+   "class=content wide": [
+    1477
+   ],
+   "class=item": [
+    14003,
+    224053,
+    896213
+   ],
+   "class=page": [
+    277
+   ],
+   "data-x=": [
+    896213
+   ],
+   "id=main": [
+    1477
+   ],
+   "lang=en": [
+    13
+   ],
+   "src=a.png": [
+    336085
+   ]
+  }
+ }
+}

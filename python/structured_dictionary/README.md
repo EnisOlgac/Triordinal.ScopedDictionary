@@ -20,6 +20,12 @@ doc = sd.open_context()              # 5
 t = sd.add(doc, {1: "text"})         # 13, text in cell 1 (the integer 26)
 sd.define(doc, "lang", "en")
 sd.lookup(t, "lang")                 # "en"
+
+from triordinal.structured_dictionary.html import parse_html
+
+doc = parse_html('<html><body><div id="main"><p>Hello <b>world</b></p></div></body></html>')
+main = doc.find_by_id("main")        # 11
+doc.text(doc.sd.children(main)[0])   # "hello <b>world</b>"
 ```
 
 License: AGPL-3.0, or a commercial license from the author (see the repository).
