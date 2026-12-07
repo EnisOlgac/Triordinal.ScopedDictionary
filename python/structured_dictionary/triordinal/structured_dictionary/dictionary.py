@@ -265,6 +265,8 @@ class StructuredDictionary:
         tok, p = self._tok(t), self._tok(new_parent)
         if tok.node.parent is self._root_node:
             raise ValueError("a context cannot be moved")
+        if t == new_parent or self._tree.can_reach(tok.node, p.node):
+            raise ValueError("new_parent lies inside the subtree being moved")
         self._tree.cut_n_paste(tok.node, p.node)
 
     def delete(self, t: int) -> List[int]:

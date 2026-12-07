@@ -259,6 +259,8 @@ public sealed class StructuredDictionary
         var tok = Tok(t);
         var p = Tok(newParent);
         if (tok.Node.Parent == RootNode) throw new ArgumentException("a context cannot be moved");
+        if (t == newParent || _tree.CanReach(tok.Node, p.Node))     // DTree would throw InvalidOperationException
+            throw new ArgumentException("newParent lies inside the subtree being moved");
         _tree.CutNPaste(tok.Node, p.Node);
     }
 
