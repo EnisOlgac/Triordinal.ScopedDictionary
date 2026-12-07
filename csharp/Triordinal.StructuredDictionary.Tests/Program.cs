@@ -229,5 +229,66 @@ for (int seed = 0; seed < 30; seed++)
     }
 }
 
+// ---- HTML front end: the same as the original parser (python/structured_dictionary/tests/data) --------
+
+{
+    var dir = new DirectoryInfo(AppContext.BaseDirectory);
+    while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data", "golden.json")))
+        dir = dir.Parent;
+    if (dir is null) Check(false, "golden.json not found above " + AppContext.BaseDirectory);
+    else
+    {
+        var dataDir = Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data");
+        using var golden = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(dataDir, "golden.json")));
+        foreach (var entry in golden.RootElement.EnumerateObject())
+        {
+            var doc = HtmlFrontEnd.Parse(File.ReadAllText(Path.Combine(dataDir, entry.Name)));
+            var want = entry.Value;
+            var q1 = want.GetProperty("q1").EnumerateArray().Select(x => BigInteger.Parse(x.GetRawText())).ToList();
+            Check(doc.Tokens().SequenceEqual(q1), $"{entry.Name}: tokens in reading order");
+            foreach (var tok in want.GetProperty("tokens").EnumerateArray())
+            {
+                var id = BigInteger.Parse(tok.GetProperty("id").GetRawText());
+                if (!doc.Sd.Contains(id)) { Check(false, $"{entry.Name}: token {id} missing"); continue; }
+                var parentElement = tok.GetProperty("parent");
+                BigInteger? wantParent = parentElement.ValueKind == System.Text.Json.JsonValueKind.Null
+                    ? null : BigInteger.Parse(parentElement.GetRawText());
+                Check(doc.Sd.Parent(id) == wantParent, $"{entry.Name}: parent of {id}");
+                Check(doc.Tag(id) == tok.GetProperty("tag").GetString(), $"{entry.Name}: tag of {id}");
+                var wantCells = tok.GetProperty("cells").EnumerateObject().ToDictionary(c => c.Name, c => c.Value.GetString());
+                var gotCells = doc.Sd.Cells(id).ToDictionary(c => c.Key.ToString(), c => (string?)c.Value);
+                Check(wantCells.Count == gotCells.Count
+                      && wantCells.All(kv => gotCells.TryGetValue(kv.Key, out var got) && got == kv.Value),
+                      $"{entry.Name}: cells of {id}");
+            }
+            var wantIndex = want.GetProperty("xref").EnumerateObject()
+                .ToDictionary(e => e.Name, e => string.Join(",", e.Value.EnumerateArray().Select(x => x.GetRawText())));
+            var gotIndex = doc.Xref.ToDictionary(kv => $"{kv.Key.Key}={kv.Key.Value}", kv => string.Join(",", kv.Value));
+            Check(wantIndex.Count == gotIndex.Count
+                  && wantIndex.All(kv => gotIndex.TryGetValue(kv.Key, out var got) && got == kv.Value),
+                  $"{entry.Name}: attribute index");
+        }
+
+        // queries on the fourth sample
+        var d4 = HtmlFrontEnd.Parse(File.ReadAllText(Path.Combine(dataDir, "Test.4.html")));
+        var main = d4.FindById("main");
+        Check(main is not null && d4.Tag(main.Value) == "div"
+              && string.Join("|", d4.Attributes(main.Value)) == "id/main|class/content wide"
+              && d4.Text(main.Value) is null, "find_by_id main");
+        var items = d4.FindByClass("item");
+        Check(string.Join("|", items.Select(t => d4.Text(t))) == "one|two <span>inline</span>|three", "items");
+        Check(d4.Sd.CommonAncestor(items) == d4.Sd.Parent(items[0]), "common ancestor of the items");
+
+        // two documents in one dictionary; context numbers give the same ids in a fresh one
+        var shared = new StructuredDictionary();
+        var t1 = File.ReadAllText(Path.Combine(dataDir, "Test.1.html"));
+        var da = HtmlFrontEnd.Parse(t1, shared);
+        var db = HtmlFrontEnd.Parse(t1, shared);
+        var dc = HtmlFrontEnd.Parse(t1, context: 1);
+        Check(da.Root == 5 && db.Root == 85 && !da.Tokens().Intersect(db.Tokens()).Any(), "two documents");
+        Check(dc.Tokens().SequenceEqual(db.Tokens()), "context number 1 in a fresh dictionary");
+    }
+}
+
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} failures");
 return failures == 0 ? 0 : 1;
