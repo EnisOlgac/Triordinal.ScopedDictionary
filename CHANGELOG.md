@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Model interface: a second position scheme, `positions="block"` (C# `PositionScheme.Block`) with
+  `gap`: as the tree scheme, plus gap times the segment's block index j from its id, so siblings
+  start apart; like the tree scheme it depends only on the ancestry and the segment's own id, so
+  caches stay reusable (tested). The tree scheme stays the default and identical to structctx.
 - Model interface (Python `model.build_view`, C# `Model.BuildView`): a selection of tokens as the
   input of a language model—model token ids (any tokenizer; optional header and tail), the
   attention rule (causal; a segment sees the header, its selected ancestors and itself),

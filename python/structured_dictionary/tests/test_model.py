@@ -65,6 +65,30 @@ class TestModelView(unittest.TestCase):
             self.assertEqual(view.positions[view.tail_start:], [end, end + 1])
             self.assertEqual(view.positions[:len(header)], list(range(len(header))))
 
+    def test_block_positions(self):
+        for seed in range(15):
+            sd, tokens, rnd = random_dictionary(seed)
+            sel = rnd.sample(tokens, rnd.randrange(1, len(tokens)))
+            header = [1, 2][:rnd.randrange(0, 3)]
+            tree = build_view(sd, sel, toy_tokenize, header=header)
+            block = build_view(sd, sel, toy_tokenize, header=header, positions="block", gap=7)
+            self.assertEqual(block.input_ids, tree.input_ids)
+            self.assertEqual(block.token_mask(), tree.token_mask())         # only the positions change
+            for i, s in enumerate(block.segments):
+                anc = [k for k in block.visible(i)[:-1]]
+                want = len(header) + sum(block.segments[k].length for k in anc) \
+                    + 7 * sum(block.segments[k].block_index for k in anc + [i])
+                self.assertEqual(s.position, want)
+                self.assertEqual(block.positions[s.start:s.start + s.length],
+                                 list(range(s.position, s.position + s.length)))
+            # siblings with different block indices start at different positions
+            for a in block.segments:
+                for b in block.segments:
+                    if a is not b and a.parent == b.parent and a.block_index != b.block_index:
+                        self.assertNotEqual(a.position, b.position)
+        with self.assertRaises(ValueError):
+            build_view(sd, sel, toy_tokenize, positions="flat")
+
     def test_ctg_coordinates_come_from_the_id(self):
         sd = StructuredDictionary()
         c = sd.open_context()
@@ -92,9 +116,13 @@ class TestModelView(unittest.TestCase):
         self.assertEqual(alone.tokens(), merged.tokens())                     # equal ids
 
         header = toy_tokenize("you answer questions about the page")
-        full = build_view(alone.sd, alone.tokens(), toy_tokenize, header=header)
+        for scheme in ("tree", "block"):
+            self._same_signatures(alone, merged, header, scheme)
+
+    def _same_signatures(self, alone, merged, header, scheme):
+        full = build_view(alone.sd, alone.tokens(), toy_tokenize, header=header, positions=scheme)
         for t in alone.tokens():
-            part = build_view(merged.sd, scope(merged.sd, t), toy_tokenize, header=header)
+            part = build_view(merged.sd, scope(merged.sd, t), toy_tokenize, header=header, positions=scheme)
 
             def signature(view, token):
                 i = next(k for k, s in enumerate(view.segments) if s.token == token)

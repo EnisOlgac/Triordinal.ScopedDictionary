@@ -10,10 +10,12 @@ what a transformer needs to see the structure, as plain lists (no dependency on 
   header and the model tokens of the segment's selected ancestors and of itself; header and tail
   see everything before them. ``visible(i)`` lists the segments that segment i sees,
   ``allowed(a, b)`` answers for two model tokens, ``token_mask()`` gives the full matrix.
-- ``positions``: tree positions, as structctx's tree_positions: a segment starts right after
-  the span of its nearest selected ancestor (after the header for a top segment), so siblings
-  share a start and a position depends on the ancestry alone; the tail continues after the
-  furthest segment.
+- ``positions``, by one of two schemes; both depend on a segment's ancestry and its own id alone:
+  - ``"tree"`` (default), as structctx's tree_positions: a segment starts right after the span of
+    its nearest selected ancestor (after the header for a top segment), so siblings share a start;
+  - ``"block"``: as "tree", plus ``gap`` times the segment's block index j (from its id), so
+    siblings start at different positions—without depending on the other siblings.
+  The tail continues after the furthest segment.
 - per segment, the dictionary id (``cache_key``), its depth among the selected segments, and the
   CTG's own coordinates, from the id alone: ``birth_depth`` and ``block_index`` (the paper's j).
 
@@ -117,11 +119,19 @@ def _text_of(sd: StructuredDictionary) -> Callable[[int], str]:
     return text
 
 
+POSITION_SCHEMES = ("tree", "block")
+
+
 def build_view(sd: StructuredDictionary, tokens: Iterable[int], tokenize: Tokenize,
                header: Sequence[int] = (), text: Optional[Callable[[int], str]] = None,
-               separator: str = "") -> ModelView:
+               separator: str = "", positions: str = "tree", gap: int = 64) -> ModelView:
     """The view of the selected ``tokens`` (any order; duplicates ignored). The text of a token
-    is ``text(t)`` (default: its cell 1), followed by ``separator``, tokenized by ``tokenize``."""
+    is ``text(t)`` (default: its cell 1), followed by ``separator``, tokenized by ``tokenize``.
+    ``positions``: "tree" or "block" (with ``gap``), see the module docstring."""
+    if positions not in POSITION_SCHEMES:
+        raise ValueError(f"positions must be one of {POSITION_SCHEMES}")
+    if gap < 0:
+        raise ValueError("gap must be >= 0")
     text = _text_of(sd) if text is None else text
     selected = list(dict.fromkeys(tokens))
     for t in selected:
@@ -132,7 +142,7 @@ def build_view(sd: StructuredDictionary, tokens: Iterable[int], tokenize: Tokeni
 
     ids: List[int] = list(header)
     segment_of: List[int] = [HEADER] * len(ids)
-    positions: List[int] = list(range(len(ids)))
+    pos_list: List[int] = list(range(len(ids)))
     segments: List[Segment] = []
     ancestors: List[frozenset] = []
     stack: List[int] = []                                # segment indices of the open ancestors
@@ -141,18 +151,21 @@ def build_view(sd: StructuredDictionary, tokens: Iterable[int], tokenize: Tokeni
             stack.pop()
         parent = stack[-1] if stack else None
         toks = list(tokenize(text(t) + separator))
+        j = block_index(t)
         pos = len(header) if parent is None else segments[parent].position + segments[parent].length
+        if positions == "block":
+            pos += gap * j
         i = len(segments)
         segments.append(Segment(
             token=t, parent=parent, start=len(ids), length=len(toks), position=pos,
-            depth=len(stack), birth_depth=address_depth(address_of(t)) - 1, block_index=block_index(t),
+            depth=len(stack), birth_depth=address_depth(address_of(t)) - 1, block_index=j,
         ))
         ancestors.append(frozenset(stack))
         ids += toks
         segment_of += [i] * len(toks)
-        positions += list(range(pos, pos + len(toks)))
+        pos_list += list(range(pos, pos + len(toks)))
         stack.append(i)
-    return ModelView(ids, positions, segment_of, segments, len(header), len(ids), ancestors)
+    return ModelView(ids, pos_list, segment_of, segments, len(header), len(ids), ancestors)
 
 
 # -- selections ------------------------------------------------------------------------------------

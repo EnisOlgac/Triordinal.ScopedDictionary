@@ -342,6 +342,31 @@ for (int seed = 0; seed < 25; seed++)
     nextSeed:;
 }
 
+// block positions: header + ancestors' lengths + gap × (block indices of the ancestors and itself)
+for (int seed = 0; seed < 15; seed++)
+{
+    var rnd = new Random(100 + seed);
+    var sd = new StructuredDictionary();
+    var all = new List<BigInteger> { sd.OpenContext(), sd.OpenContext() };
+    for (int i = 0; i < 60; i++)
+        all.Add(sd.Add(all[rnd.Next(all.Count)], new Dictionary<int, object?> { [1] = $"w{rnd.Next(9)} w{rnd.Next(9)}" }));
+    var sel = all.OrderBy(_ => rnd.Next()).Take(1 + rnd.Next(all.Count - 1)).ToList();
+    var header = new List<int> { 1, 2 }.Take(rnd.Next(3)).ToList();
+    var tree = Model.BuildView(sd, sel, ToyTokenize, header);
+    var block = Model.BuildView(sd, sel, ToyTokenize, header, positions: PositionScheme.Block, gap: 7);
+    Check(block.InputIds.SequenceEqual(tree.InputIds), "block: same tokens");
+    for (int i = 0; i < block.Segments.Count; i++)
+    {
+        var s = block.Segments[i];
+        var anc = block.Visible(i).Take(block.Visible(i).Count - 1).ToList();
+        int want = header.Count + anc.Sum(k => block.Segments[k].Length) + 7 * anc.Append(i).Sum(k => block.Segments[k].BlockIndex);
+        Check(s.Position == want, $"block position, seed {seed}");
+        foreach (var o in block.Segments)
+            if (!ReferenceEquals(o, s) && o.Parent == s.Parent && o.BlockIndex != s.BlockIndex)
+                Check(o.Position != s.Position, "siblings start apart");
+    }
+}
+
 // CTG coordinates come from the id
 {
     var sd = new StructuredDictionary();
@@ -372,7 +397,9 @@ for (int seed = 0; seed < 25; seed++)
         var merged = HtmlFrontEnd.Parse(Read("Test.3.html"), other, 4);
         Check(alone.Tokens().SequenceEqual(merged.Tokens()), "equal ids in another dictionary");
         var header = ToyTokenize("you answer questions about the page");
-        var full = Model.BuildView(alone.Sd, alone.Tokens(), ToyTokenize, header);
+        foreach (var scheme in new[] { PositionScheme.Tree, PositionScheme.Block })
+        {
+        var full = Model.BuildView(alone.Sd, alone.Tokens(), ToyTokenize, header, positions: scheme);
 
         static string Signature(ModelView v, BigInteger token)
         {
@@ -386,8 +413,9 @@ for (int seed = 0; seed < 25; seed++)
 
         foreach (var t in alone.Tokens())
         {
-            var part = Model.BuildView(merged.Sd, Model.Scope(merged.Sd, t), ToyTokenize, header);
-            Check(Signature(full, t) == Signature(part, t), $"cache signature of {t}");
+            var part = Model.BuildView(merged.Sd, Model.Scope(merged.Sd, t), ToyTokenize, header, positions: scheme);
+            Check(Signature(full, t) == Signature(part, t), $"cache signature of {t} ({scheme})");
+        }
         }
 
         // selections

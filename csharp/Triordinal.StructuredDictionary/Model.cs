@@ -98,14 +98,22 @@ public sealed class ModelView
     }
 }
 
+/// <summary>Tree: a segment starts right after its nearest selected ancestor's span (siblings
+/// share a start). Block: as Tree, plus gap × the segment's block index j (from its id), so
+/// siblings start apart without depending on each other. Both depend on the ancestry and the
+/// segment's own id alone.</summary>
+public enum PositionScheme { Tree, Block }
+
 public static class Model
 {
     /// <summary>The view of the selected tokens (any order; duplicates ignored). The text of a token
     /// is text(t) (default: its cell 1), followed by separator, tokenized by tokenize.</summary>
     public static ModelView BuildView(StructuredDictionary sd, IEnumerable<BigInteger> tokens,
                                       Func<string, IList<int>> tokenize, IEnumerable<int>? header = null,
-                                      Func<BigInteger, string>? text = null, string separator = "")
+                                      Func<BigInteger, string>? text = null, string separator = "",
+                                      PositionScheme positions = PositionScheme.Tree, int gap = 64)
     {
+        if (gap < 0) throw new ArgumentException("gap must be >= 0");
         text ??= t => sd.Cell(t, 1)?.ToString() ?? "";
         var chosen = new HashSet<BigInteger>(tokens);
         foreach (var t in chosen)
@@ -115,7 +123,7 @@ public static class Model
         var head = header?.ToList() ?? new List<int>();
         var ids = new List<int>(head);
         var segmentOf = Enumerable.Repeat(ModelView.Header, head.Count).ToList();
-        var positions = Enumerable.Range(0, head.Count).ToList();
+        var posList = Enumerable.Range(0, head.Count).ToList();
         var segments = new List<Segment>();
         var ancestors = new List<HashSet<int>>();
         var stack = new List<int>();
@@ -124,17 +132,19 @@ public static class Model
             while (stack.Count > 0 && !sd.IsAncestor(segments[stack[^1]].Token, t)) stack.RemoveAt(stack.Count - 1);
             int? parent = stack.Count > 0 ? stack[^1] : null;
             var toks = tokenize(text(t) + separator);
+            int j = Ctg.BlockIndex(t);
             int pos = parent is null ? head.Count : segments[parent.Value].Position + segments[parent.Value].Length;
+            if (positions == PositionScheme.Block) pos += gap * j;
             int i = segments.Count;
             segments.Add(new Segment(t, parent, ids.Count, toks.Count, pos, stack.Count,
-                                     Address.Of(t).Depth - 1, Ctg.BlockIndex(t)));
+                                     Address.Of(t).Depth - 1, j));
             ancestors.Add(new HashSet<int>(stack));
             ids.AddRange(toks);
             segmentOf.AddRange(Enumerable.Repeat(i, toks.Count));
-            positions.AddRange(Enumerable.Range(pos, toks.Count));
+            posList.AddRange(Enumerable.Range(pos, toks.Count));
             stack.Add(i);
         }
-        return new ModelView(ids, positions, segmentOf, segments, head.Count, ids.Count, ancestors);
+        return new ModelView(ids, posList, segmentOf, segments, head.Count, ids.Count, ancestors);
     }
 
     /// <summary>t's ancestors within its context and t's subtree, in reading order.</summary>
