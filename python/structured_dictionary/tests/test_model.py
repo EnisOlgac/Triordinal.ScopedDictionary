@@ -89,6 +89,37 @@ class TestModelView(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_view(sd, sel, toy_tokenize, positions="flat")
 
+    def test_scoped_tail(self):
+        """A tail that sees only a scope: its mask, its positions, and the same visible keys and
+        positions as a view of the scope alone (so the same answer)."""
+        for scheme in ("tree", "block"):
+            for seed in range(15):
+                sd, tokens, rnd = random_dictionary(200 + seed)
+                t = rnd.choice(tokens)
+                sc = scope(sd, t) if rnd.random() < 0.5 else path(sd, t)
+                header = [1, 2]
+                full = build_view(sd, tokens, toy_tokenize, header=header, positions=scheme)
+                tv = full.with_tail([7, 8, 9], sees=sc)
+                seen = {i for i, s in enumerate(tv.segments) if s.token in set(sc)}
+                for a in range(tv.tail_start, len(tv.input_ids)):
+                    for b in range(len(tv.input_ids)):
+                        sb = tv.segment_of[b]
+                        want = b <= a and (sb in (HEADER, TAIL) or sb in seen)
+                        self.assertEqual(tv.allowed(a, b), want)
+                # the same as a view of the scope alone
+                alone = build_view(sd, sc, toy_tokenize, header=header, positions=scheme).with_tail([7, 8, 9])
+
+                def visible_keys(v):
+                    return sorted((s.token, tuple(v.input_ids[s.start:s.start + s.length]),
+                                   tuple(v.positions[s.start:s.start + s.length]))
+                                  for i, s in enumerate(v.segments)
+                                  if v.tail_sees is None or i in v.tail_sees)
+
+                self.assertEqual(visible_keys(tv), visible_keys(alone))
+                self.assertEqual(tv.positions[tv.tail_start:], alone.positions[alone.tail_start:])
+        with self.assertRaises(KeyError):
+            full.with_tail([1], sees=[10 ** 30 + 1])
+
     def test_ctg_coordinates_come_from_the_id(self):
         sd = StructuredDictionary()
         c = sd.open_context()

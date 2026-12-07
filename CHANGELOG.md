@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Model interface: a scoped tail, `with_tail(ids, sees=...)` (C# `WithTail(ids, sees)`): the
+  question sees only the header, the named segments (e.g. `path` or `scope` of a token) and
+  itself; its positions continue after the furthest of them, so the answer is the same as with a
+  view of those segments alone (tested in both languages, for both position schemes).
 - Model interface: a second position scheme, `positions="block"` (C# `PositionScheme.Block`) with
   `gap`: as the tree scheme, plus gap times the segment's block index j from its id, so siblings
   start apart; like the tree scheme it depends only on the ancestry and the segment's own id, so

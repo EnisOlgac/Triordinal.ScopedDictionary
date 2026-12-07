@@ -30,8 +30,9 @@ public sealed class ModelView
     public const int Tail = -2;
 
     internal ModelView(List<int> inputIds, List<int> positions, List<int> segmentOf, List<Segment> segments,
-                       int headerLength, int tailStart, List<HashSet<int>> ancestors)
+                       int headerLength, int tailStart, List<HashSet<int>> ancestors, HashSet<int>? tailSees = null)
     {
+        TailSees = tailSees;
         InputIds = inputIds;
         Positions = positions;
         SegmentOf = segmentOf;
@@ -51,6 +52,8 @@ public sealed class ModelView
     public int HeaderLength { get; }
     /// <summary>Index of the first tail token; InputIds.Count when there is no tail.</summary>
     public int TailStart { get; }
+    /// <summary>The segment indices a scoped tail sees; null: the tail sees everything.</summary>
+    public HashSet<int>? TailSees { get; }
 
     public List<BigInteger> CacheKeys => Segments.Select(s => s.Token).ToList();
 
@@ -68,7 +71,9 @@ public sealed class ModelView
     {
         if (b > a) return false;
         int sa = SegmentOf[a], sb = SegmentOf[b];
-        if (sa == Header || sa == Tail || sb == Header) return true;
+        if (sb == Header) return true;
+        if (sa == Tail) return sb == Tail || TailSees is null || TailSees.Contains(sb);
+        if (sa == Header) return true;
         if (sb == Tail) return false;
         return sb == sa || _ancestors[sa].Contains(sb);
     }
@@ -84,17 +89,29 @@ public sealed class ModelView
         return m;
     }
 
-    /// <summary>A copy with ids appended as the tail (replacing any tail): it sees everything
-    /// before it, and its positions continue after the furthest segment.</summary>
-    public ModelView WithTail(IEnumerable<int> ids)
+    /// <summary>A copy with ids appended as the tail (replacing any tail). Without sees the tail
+    /// sees everything before it; with sees (dictionary ids of segments of this view) only the
+    /// header, those segments and itself. Its positions continue after the furthest segment it
+    /// sees, so a scoped tail gets the same answer as a view of its segments alone.</summary>
+    public ModelView WithTail(IEnumerable<int> ids, IEnumerable<BigInteger>? sees = null)
     {
         var tail = ids.ToList();
+        HashSet<int>? scoped = null;
+        if (sees is not null)
+        {
+            var index = new Dictionary<BigInteger, int>();
+            for (int k = 0; k < Segments.Count; k++) index[Segments[k].Token] = k;
+            scoped = new HashSet<int>();
+            foreach (var t in sees)
+                scoped.Add(index.TryGetValue(t, out var k) ? k : throw new KeyNotFoundException($"{t} is not a segment of this view"));
+        }
         int end = HeaderLength;
-        foreach (var s in Segments) end = Math.Max(end, s.Position + s.Length);
+        for (int k = 0; k < Segments.Count; k++)
+            if (scoped is null || scoped.Contains(k)) end = Math.Max(end, Segments[k].Position + Segments[k].Length);
         var inputIds = InputIds.Take(TailStart).Concat(tail).ToList();
         var positions = Positions.Take(TailStart).Concat(Enumerable.Range(end, tail.Count)).ToList();
         var segmentOf = SegmentOf.Take(TailStart).Concat(Enumerable.Repeat(Tail, tail.Count)).ToList();
-        return new ModelView(inputIds, positions, segmentOf, Segments, HeaderLength, TailStart, _ancestors);
+        return new ModelView(inputIds, positions, segmentOf, Segments, HeaderLength, TailStart, _ancestors, scoped);
     }
 }
 

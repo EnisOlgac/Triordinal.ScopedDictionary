@@ -7,8 +7,10 @@ what a transformer needs to see the structure, as plain lists (no dependency on 
 - ``input_ids``: an optional header, then the segments in reading order (Q1), then an optional
   tail (a question, an answer).
 - the attention rule, as in structctx's tree mask: causal, and a segment's model tokens see the
-  header and the model tokens of the segment's selected ancestors and of itself; header and tail
-  see everything before them. ``visible(i)`` lists the segments that segment i sees,
+  header and the model tokens of the segment's selected ancestors and of itself; the header sees
+  everything before it, and so does the tail—unless it is scoped (``with_tail(ids, sees=...)``):
+  then it sees only the header, the named segments and itself, and the answer is the same as with
+  a view of those segments alone. ``visible(i)`` lists the segments that segment i sees,
   ``allowed(a, b)`` answers for two model tokens, ``token_mask()`` gives the full matrix.
 - ``positions``, by one of two schemes; both depend on a segment's ancestry and its own id alone:
   - ``"tree"`` (default), as structctx's tree_positions: a segment starts right after the span of
@@ -65,6 +67,7 @@ class ModelView:
     header_length: int
     tail_start: int                        # len(input_ids) when there is no tail
     _ancestors: List[frozenset] = field(repr=False, default_factory=list)
+    tail_sees: Optional[frozenset] = None  # segment indices the tail sees (None: all)
 
     # -- attention ----------------------------------------------------------------------------
     def visible(self, i: int) -> List[int]:
@@ -80,7 +83,11 @@ class ModelView:
         if b > a:
             return False
         sa, sb = self.segment_of[a], self.segment_of[b]
-        if sa in (HEADER, TAIL) or sb == HEADER:
+        if sb == HEADER:
+            return True
+        if sa == TAIL:
+            return sb == TAIL or self.tail_sees is None or sb in self.tail_sees
+        if sa == HEADER:
             return True
         if sb == TAIL:
             return False
@@ -92,11 +99,21 @@ class ModelView:
         return [[self.allowed(a, b) for b in range(L)] for a in range(L)]
 
     # -- tail ---------------------------------------------------------------------------------
-    def with_tail(self, ids: Sequence[int]) -> "ModelView":
-        """A copy with ``ids`` appended as the tail (replacing any tail): it sees everything before
-        it, and its positions continue after the furthest segment."""
+    def with_tail(self, ids: Sequence[int], sees: Optional[Iterable[int]] = None) -> "ModelView":
+        """A copy with ``ids`` appended as the tail (replacing any tail). Without ``sees`` the tail
+        sees everything before it; with ``sees`` (dictionary ids of segments of this view) only the
+        header, those segments and itself. Its positions continue after the furthest segment it
+        sees, so a scoped tail gets the same answer as a view of its segments alone."""
         a = self.tail_start
-        end = max([self.header_length] + [s.position + s.length for s in self.segments])
+        scoped = None
+        if sees is not None:
+            index = {s.token: i for i, s in enumerate(self.segments)}
+            try:
+                scoped = frozenset(index[t] for t in sees)
+            except KeyError as e:
+                raise KeyError(f"{e.args[0]!r} is not a segment of this view") from None
+        seen = self.segments if scoped is None else [self.segments[i] for i in scoped]
+        end = max([self.header_length] + [s.position + s.length for s in seen])
         return ModelView(
             input_ids=self.input_ids[:a] + list(ids),
             positions=self.positions[:a] + list(range(end, end + len(ids))),
@@ -105,6 +122,7 @@ class ModelView:
             header_length=self.header_length,
             tail_start=a,
             _ancestors=self._ancestors,
+            tail_sees=scoped,
         )
 
     @property

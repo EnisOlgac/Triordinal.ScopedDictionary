@@ -367,6 +367,39 @@ for (int seed = 0; seed < 15; seed++)
     }
 }
 
+// a scoped tail: its mask, and the same visible keys and positions as a view of the scope alone
+foreach (var scheme in new[] { PositionScheme.Tree, PositionScheme.Block })
+    for (int seed = 0; seed < 15; seed++)
+    {
+        var rnd = new Random(200 + seed);
+        var sd = new StructuredDictionary();
+        var all = new List<BigInteger> { sd.OpenContext(), sd.OpenContext() };
+        for (int i = 0; i < 60; i++)
+            all.Add(sd.Add(all[rnd.Next(all.Count)], new Dictionary<int, object?> { [1] = $"w{rnd.Next(9)} w{rnd.Next(9)}" }));
+        var pick = all[rnd.Next(all.Count)];
+        var sc = rnd.NextDouble() < 0.5 ? Model.Scope(sd, pick) : Model.Path(sd, pick);
+        var header = new List<int> { 1, 2 };
+        var tv = Model.BuildView(sd, all, ToyTokenize, header, positions: scheme).WithTail(new[] { 7, 8, 9 }, sc);
+        var scSet = new HashSet<BigInteger>(sc);
+        for (int a2 = tv.TailStart; a2 < tv.InputIds.Count; a2++)
+            for (int b2 = 0; b2 < tv.InputIds.Count; b2++)
+            {
+                int sb = tv.SegmentOf[b2];
+                bool want = b2 <= a2 && (sb == ModelView.Header || sb == ModelView.Tail || (sb >= 0 && scSet.Contains(tv.Segments[sb].Token)));
+                if (tv.Allowed(a2, b2) != want) { Check(false, $"scoped tail mask ({scheme}, seed {seed})"); break; }
+            }
+        var alone = Model.BuildView(sd, sc, ToyTokenize, header, positions: scheme).WithTail(new[] { 7, 8, 9 });
+
+        static string Keys(ModelView v) => string.Join(" | ", Enumerable.Range(0, v.Segments.Count)
+            .Where(k => v.TailSees is null || v.TailSees.Contains(k))
+            .Select(k => v.Segments[k])
+            .OrderBy(s => s.Token)
+            .Select(s => $"{s.Token}: {string.Join(",", v.InputIds.Skip(s.Start).Take(s.Length))} @ {string.Join(",", v.Positions.Skip(s.Start).Take(s.Length))}"));
+
+        Check(Keys(tv) == Keys(alone), $"scoped tail sees the scope's keys ({scheme}, seed {seed})");
+        Check(tv.Positions.Skip(tv.TailStart).SequenceEqual(alone.Positions.Skip(alone.TailStart)), $"scoped tail positions ({scheme}, seed {seed})");
+    }
+
 // CTG coordinates come from the id
 {
     var sd = new StructuredDictionary();
