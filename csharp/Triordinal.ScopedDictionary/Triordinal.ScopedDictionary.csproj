@@ -8,7 +8,7 @@
     <AssemblyName>Triordinal.ScopedDictionary</AssemblyName>
     <Version>1.0.0</Version>
     <Authors>Enis Olgac</Authors>
-    <Description>ScopedDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree.</Description>
+    <Description>Structured context for language models: give every piece of a document a permanent name, let settings flow down the structure, and show a model only what a question needs.</Description>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
