@@ -4,7 +4,7 @@ ScopedDictionary is a dictionary for structured context. Every token of a contex
 
 The same identities serve a language model: a selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, so the cached keys and values of a token, stored under its id, can be reused in every context that contains it. What this makes possible with a small language model is shown in [the experiments](showcases/EXPERIMENTS.md) (see also [Experiments](#experiments) below).
 
-Status: pre-release, version 0.2.0, in Python and C#.
+Version 1.0.0, in Python and C#.
 
 ## Identity: CTG ids
 

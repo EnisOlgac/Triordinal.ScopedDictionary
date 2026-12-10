@@ -147,6 +147,18 @@ class TestScopedDictionary(unittest.TestCase):
         self.assertEqual(sd2.open_context(3), sd.open_context(3))
         self.assertEqual(sd2.add(d), sd.add(d))
 
+    def test_portable_form_of_0_2_0(self):
+        """Files written by 0.1.0 and 0.2.0 (named StructuredDictionary) still load."""
+        sd = ScopedDictionary()
+        c = sd.open_context()
+        sd.add(c, {1: "text"})
+        data = sd.to_dict()
+        data["format"] = "triordinal.structured_dictionary/1"
+        self.assertEqual(ScopedDictionary.from_dict(data).reading_order(), sd.reading_order())
+        data["format"] = "something else"
+        with self.assertRaises(ValueError):
+            ScopedDictionary.from_dict(data)
+
     def test_random_against_model(self):
         for seed in range(30):
             self._random_run(seed, steps=300)

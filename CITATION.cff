@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-7560-6107"
 repository-code: "https://github.com/EnisOlgac/Triordinal.ScopedDictionary"
 license: AGPL-3.0-only
-version: "0.2.0"
+version: "1.0.0"
 keywords:
   - structured context
   - canonical triple-graph

@@ -58,13 +58,13 @@ public static class HtmlFrontEnd
     public const int TextCell = 1;
     public const int FirstAttributeCell = 2;
 
-    public static readonly HashSet<string> VoidElements = new()
+    internal static readonly HashSet<string> VoidElements = new()
     {
         "area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "param", "source", "track", "wbr",
     };
 
-    public static readonly HashSet<string> InlineTags = new()
+    internal static readonly HashSet<string> InlineTags = new()
     {
         "strong", "b", "em", "i", "code", "kbd", "samp", "var",
         "s", "del", "strike", "ins", "u", "sup", "sub",
@@ -73,7 +73,7 @@ public static class HtmlFrontEnd
     };
 
     /// <summary>Opening tag Y closes the open elements X at the top of the stack: Y → {X, …}.</summary>
-    public static readonly Dictionary<string, HashSet<string>> ClosesOnOpen = new()
+    internal static readonly Dictionary<string, HashSet<string>> ClosesOnOpen = new()
     {
         ["li"] = new() { "li" },
         ["dt"] = new() { "dt", "dd" },

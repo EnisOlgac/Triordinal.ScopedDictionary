@@ -38,6 +38,8 @@ from triordinal.scoped_dictionary.address import (
 )
 
 _MISSING = object()
+_FORMATS = ("triordinal.scoped_dictionary/1",
+            "triordinal.structured_dictionary/1")    # 0.1.0 and 0.2.0, as StructuredDictionary
 
 
 class _Token:
@@ -299,7 +301,7 @@ class ScopedDictionary:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any], positions: str = "rational") -> "ScopedDictionary":
-        if data.get("format") != "triordinal.scoped_dictionary/1":
+        if data.get("format") not in _FORMATS:
             raise ValueError("not a scoped dictionary")
         sd = cls(positions)
         for rec in data["tokens"]:                       # reading order: parents come first
