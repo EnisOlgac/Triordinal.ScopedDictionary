@@ -1,0 +1,71 @@
+name: publish
+
+# Runs when a GitHub release is published (gh release create vX.Y.Z ...): tests, builds the Python
+# package and the NuGet package, checks that both carry the release version, and uploads them to
+# PyPI (triordinal-scoped-dictionary) and NuGet (Triordinal.ScopedDictionary). Both uploads use
+# Trusted Publishing: no passwords or API keys are stored in the repository.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:           # rerun for an existing tag: gh workflow run publish.yml --ref vX.Y.Z
+
+env:
+  TAG: ${{ github.event.release.tag_name || github.ref_name }}
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi          # PyPI identifies the trusted publisher by repository, workflow and environment
+    permissions:
+      id-token: write          # PyPI Trusted Publishing, no token stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        working-directory: python/scoped_dictionary
+        run: |
+          python -m pip install "triordinal-dtree>=3.1.0,<4"
+          python -m unittest discover -s tests
+      - name: Check version
+        run: |
+          v=$(python -c "import tomllib; print(tomllib.load(open('python/scoped_dictionary/pyproject.toml','rb'))['project']['version'])")
+          test "v$v" = "$TAG" || { echo "python/scoped_dictionary version $v does not match tag $TAG"; exit 1; }
+          i=$(grep -oP '__version__ = "\K[^"]+' python/scoped_dictionary/triordinal/scoped_dictionary/__init__.py)
+          test "v$i" = "$TAG" || { echo "__version__ $i does not match tag $TAG"; exit 1; }
+      - name: Build
+        run: |
+          python -m pip install --upgrade build
+          python -m build python/scoped_dictionary --outdir dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true    # a rerun skips files already on PyPI
+
+  nuget:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write          # NuGet Trusted Publishing, no long-lived API key stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Test
+        run: dotnet run --project csharp/Triordinal.ScopedDictionary.Tests -c Release
+      - name: Pack
+        run: dotnet pack csharp/Triordinal.ScopedDictionary -c Release -o nupkg
+      - name: Check version
+        run: |
+          ls nupkg
+          test -f "nupkg/Triordinal.ScopedDictionary.${TAG#v}.nupkg" || { echo "no package for version ${TAG#v}"; exit 1; }
+      - name: NuGet login (short-lived API key via OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}    # nuget.org profile name, not the email address
+      - name: Push
+        run: dotnet nuget push "nupkg/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
