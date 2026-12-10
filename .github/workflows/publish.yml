@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: pypi          # PyPI identifies the trusted publisher by repository, workflow and environment
     permissions:
+      contents: read           # checkout (needed while the repository is private)
       id-token: write          # PyPI Trusted Publishing, no token stored
     steps:
       - uses: actions/checkout@v4
