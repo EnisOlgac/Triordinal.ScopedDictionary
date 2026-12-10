@@ -1,7 +1,10 @@
 # triordinal-scoped-dictionary
 
-ScopedDictionary (part of Triordinal): CTG addresses as the identities of tokens, the
-structure kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal).
+Structured context for language models: give every piece of a document a permanent name, let settings flow down the structure, and show a model only what a question needs.
+
+ScopedDictionary keeps structured context in order: the sections of a document, the notes of a register, the elements of a web page. Every piece gets a permanent name, the same wherever it appears, and the dictionary keeps what contains what. Whatever is defined at a group (an owner, a setting, an access class) applies to everything below it, until a lower group says otherwise, just as names do in the nested scopes of a program.
+
+For a language model, it builds exactly the view a question needs: only the relevant pieces, in order, with their context. The model's work on a piece is computed once and reused wherever that piece appears. The structure is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal), the names are ids in the Canonical Triple-Graph.
 
 Version 1.0.0. A full description, the API at a glance and the experiments are in the [repository](https://github.com/EnisOlgac/Triordinal.ScopedDictionary).
 

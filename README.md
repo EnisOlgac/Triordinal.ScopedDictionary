@@ -2,9 +2,21 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073599.svg)](https://doi.org/10.5281/zenodo.25073599)
 
-ScopedDictionary is a dictionary for structured context. Every token of a context, such as a section of a document, a note of a register or an element of an HTML page, gets a fixed identity in the Canonical Triple-Graph (CTG). The structure of the context (what contains what, in which order) is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal). What belongs to a token (its text, its attributes, other data) is stored at addresses derived from its identity, and names defined at a token are inherited by everything below it.
+ScopedDictionary keeps structured context in order: the sections of a document, the notes of a register, the elements of a web page. Every piece gets a permanent name, the same wherever it appears, and the dictionary keeps what contains what. Whatever is defined at a group (an owner, a setting, an access class) applies to everything below it, until a lower group says otherwise, just as names do in the nested scopes of a program.
 
-The same identities serve a language model: a selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, so the cached keys and values of a token, stored under its id, can be reused in every context that contains it. What this makes possible with a small language model is shown in [the experiments](showcases/EXPERIMENTS.md) (see also [Experiments](#experiments) below).
+For a language model, it builds exactly the view a question needs: only the relevant pieces, in order, with their context. The model's work on a piece is computed once and reused wherever that piece appears.
+
+## What it is good for
+
+- **Focused questions.** A model sees the few pieces a question is about, not the whole document. In [the experiments](showcases/EXPERIMENTS.md), a small model answered correctly when shown one path through a register, and mostly wrongly when shown all of it.
+- **Work done once.** Documents built separately can be combined without renaming anything, and each piece's cached computation stays valid in the combination.
+- **Rules defined once.** An owner, a setting or a security class set at a group reaches everything below it, and can be overridden lower down.
+- **Access by class.** A reader's view contains only the pieces their class may see. What is not in the view, the model never sees.
+- **Answers with sources.** Every piece's name is permanent, so an answer can cite exactly the piece it came from, in any context.
+
+## How it works, in short
+
+Every piece is a token whose id is a node of the Canonical Triple-Graph (CTG), a fixed structure on the odd integers, so ids are the same in every instance. What contains what is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal). What belongs to a token (its text, its attributes, other data) is stored at integers derived from its id, and definitions are inherited down the structure. A selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, which is why a token's cached keys and values can be reused in every context that contains it. The sections below describe each part.
 
 Version 1.0.0, in Python and C#.
 
