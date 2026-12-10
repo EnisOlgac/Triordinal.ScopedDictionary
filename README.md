@@ -18,7 +18,9 @@ A token's id is the next active child of its parent when the token is created. C
 
 ## Pillars: what belongs to a token
 
-Even integers are never tokens. Every even integer is 2^e·t for exactly one odd t and one e ≥ 1; these cells form the *pillar* of t. Cell e of token t is the integer t << e, and an integer decodes back as t = n >> tzcnt(n), e = tzcnt(n). The pillar holds what belongs to the token: by convention its text in cell 1 (the integer 2t), and whatever else an application stores in further cells. Content is therefore addressed by the token's identity and a small index, and the cells of different tokens never share an integer.
+Even integers are never tokens. Every even integer is 2^e·n for exactly one odd n and one e ≥ 1, so **every odd integer has a pillar of its own**: the cells 2^e·n for e = 1, 2, 3, … This holds for every token, whatever its place in the structure (a context, a token with children, a token without children), and also for the odd integers divisible by 3 that are never allocated as tokens. Cell e of token t is the integer t << e, and an integer decodes back as t = n >> tzcnt(n), e = tzcnt(n).
+
+The pillar holds what belongs to the token: by convention its text in cell 1 (the integer 2t), and whatever else an application stores in further cells. Content is therefore addressed by the token's identity and a small index, and the cells of different tokens never share an integer.
 
 ## Structure
 
@@ -32,6 +34,27 @@ The current structure is a Triordinal DTree whose vertices are named by the ids.
 ## Definitions with inheritance
 
 `define(t, name, value)` binds a name at a token. `lookup(t, name)` returns the binding of the nearest token, from t up through its ancestors, that defines the name; a nearer definition overrides one further up. `defined_at(t, name)` returns the token whose definition applies. This is the scoping rule of nested blocks in programming languages, applied to any structured context: a group that names a team hands that team to everything below it until a lower group names another.
+
+Inheritance is what makes access by classes simple. A security class defined at a group applies to everything below it, a lower group can set its own, and `lookup` gives every token its class without the class being stored on each token. A selection for a reader is then the tokens whose class the reader may see, and a model view built from it contains nothing else:
+
+```python
+from triordinal.scoped_dictionary import ScopedDictionary
+
+LEVEL = {"public": 0, "internal": 1, "confidential": 2}
+
+sd = ScopedDictionary()
+kb = sd.open_context(0)
+sd.define(kb, "class", "internal")
+hr = sd.add(kb, {1: "Personnel"})
+sd.define(hr, "class", "confidential")
+pay = sd.add(hr, {1: "Salaries"})          # inherits "confidential" from hr
+faq = sd.add(kb, {1: "Office hours"})      # inherits "internal" from kb
+
+allowed = [t for t in sd.reading_order() if LEVEL[sd.lookup(t, "class")] <= LEVEL["internal"]]
+# [kb, faq]: hr and pay are not in any view built from this selection
+```
+
+A segment's cached keys and values are computed with its ancestors in view. So when views for different classes share caches, a token should not be given a less restrictive class than its ancestors.
 
 ## Model interface
 
