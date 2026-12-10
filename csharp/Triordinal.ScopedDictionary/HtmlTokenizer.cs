@@ -2,11 +2,11 @@ using System.Net;
 
 namespace Triordinal.ScopedDictionary;
 
-public enum HtmlEventKind { Start, End, Data }
+internal enum HtmlEventKind { Start, End, Data }
 
 /// <summary>A start tag (with attributes; a value is null for an attribute without one), an end
 /// tag, or a piece of text.</summary>
-public sealed record HtmlEvent(HtmlEventKind Kind, string Text,
+internal sealed record HtmlEvent(HtmlEventKind Kind, string Text,
                                IReadOnlyList<(string Name, string? Value)> Attributes, bool SelfClosing);
 
 /// <summary>
@@ -19,7 +19,7 @@ public sealed record HtmlEvent(HtmlEventKind Kind, string Text,
 /// WebUtility.HtmlDecode, which may differ from Python's html.unescape on unusual references
 /// (e.g. named references without ';').
 /// </summary>
-public static class HtmlTokenizer
+internal static class HtmlTokenizer
 {
     const string WS = "\t\n\r\f ";
 

@@ -1,6 +1,34 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (not yet released)
+First stable release. From 1.0.0 the public API below follows semantic versioning: it changes
+incompatibly only with a new major version.
+
+Public API (Python; C# the same in PascalCase unless noted):
+- `ScopedDictionary`: contexts (`open_context`, `contexts`), tokens (`add`, `add_after`,
+  `add_before`, `move`, `delete`), pillar cells (`set_cell`, `cell`, `cells`, `sd[n]`),
+  definitions (`define`, `undefine`, `lookup`, `defined_at`; C# also `TryLookup`), structure
+  (`parent`, `birth_parent`, `children`, `context_of`, `depth`, `is_ancestor`, `common_ancestor`,
+  `subtree`, `reading_order`), portable form (`to_dict`, `from_dict`; Python only).
+- The address layer (`address_of`, `parent_of`, `exponent_of`, `child_of`, `first_exponent`,
+  `next_exponent`, `children_exponents`, `block_index`, `is_active`, `depth`, `value`, `roots`,
+  `cell`, `decode`; C# `Ctg` and `Address`).
+- The model interface (`build_view`, `ModelView`, `Segment`, `scope`, `path`; C# `Model`,
+  `ModelView`, `Segment`, `PositionScheme`).
+- The HTML front end (`parse_html`, `HTMLDocument`, `normalize_text`, `TEXT_CELL`,
+  `FIRST_ATTRIBUTE_CELL`; C# `HtmlFrontEnd.Parse`, `HtmlDocument`).
+
+Changes since 0.2.0:
+- Narrower API: the HTML tokenizer and the parser's tag tables are internal (C# `HtmlTokenizer`,
+  `HtmlEvent`, `HtmlEventKind`, `HtmlFrontEnd.VoidElements`, `InlineTags`, `ClosesOnOpen`;
+  Python `_VOID_ELEMENTS`, `_INLINE_TAGS`, `_CLOSES_ON_OPEN`).
+- `from_dict` reads the portable form written by 0.1.0 and 0.2.0 (format
+  `triordinal.structured_dictionary/1`) as well as the new `triordinal.scoped_dictionary/1`.
+- Solution file lists the library and the test project; CI builds and tests C# and Python
+  (3.10, 3.12, 3.13) and runs the showcase scripts without a model; releases publish to PyPI and
+  NuGet by Trusted Publishing.
+- README: an extended description of the package; showcases/ with the experiments (runs 1–9),
+  their scripts and data (part of the repository, not of the packages).
 - Renamed from StructuredDictionary to ScopedDictionary: repository Triordinal.ScopedDictionary,
   PyPI `triordinal-scoped-dictionary` (import `triordinal.scoped_dictionary`), NuGet
   `Triordinal.ScopedDictionary`, class `ScopedDictionary` (Python and C#). The entries below use the

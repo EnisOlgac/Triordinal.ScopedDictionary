@@ -3,7 +3,7 @@
 ScopedDictionary (part of Triordinal): CTG addresses as the identities of tokens, the
 structure kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal).
 
-Pre-release 0.2.0: the address layer and the dictionary.
+Version 1.0.0. A full description, the API at a glance and the experiments are in the [repository](https://github.com/EnisOlgac/Triordinal.ScopedDictionary).
 
 ```python
 from triordinal.scoped_dictionary import ROOT, child_of, next_exponent, parent_of, roots, value

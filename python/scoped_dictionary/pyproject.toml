@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "triordinal-scoped-dictionary"
-version = "0.2.0"
+version = "1.0.0"
 description = "ScopedDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,7 +13,7 @@ dependencies = ["triordinal-dtree>=3.1.0,<4"]
 authors = [{ name = "Enis Olgac", email = "enis@digraphs.info" }]
 keywords = ["structured context", "canonical triple-graph", "addressing", "tokens", "directed tree", "data structure"]
 classifiers = [
-  "Development Status :: 2 - Pre-Alpha",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: GNU Affero General Public License v3",

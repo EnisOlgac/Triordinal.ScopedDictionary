@@ -23,12 +23,12 @@ from typing import Dict, List, Optional, Tuple
 
 from triordinal.scoped_dictionary.dictionary import ScopedDictionary
 
-VOID_ELEMENTS = {
+_VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
 }
 
-INLINE_TAGS = {
+_INLINE_TAGS = {
     "strong", "b", "em", "i", "code", "kbd", "samp", "var",
     "s", "del", "strike", "ins", "u", "sup", "sub",
     "small", "mark", "cite", "q", "abbr", "span", "a",
@@ -36,7 +36,7 @@ INLINE_TAGS = {
 }
 
 # opening tag Y closes the open elements X at the top of the stack: Y -> {X, ...}
-CLOSES_ON_OPEN = {
+_CLOSES_ON_OPEN = {
     "li": {"li"},
     "dt": {"dt", "dd"},
     "dd": {"dt", "dd"},
@@ -125,7 +125,7 @@ class _Parser(HTMLParser):
         self.text.setdefault(self._current(), []).append(s)
 
     def _close_implicit(self, tag: str) -> None:
-        closeable = CLOSES_ON_OPEN.get(tag)
+        closeable = _CLOSES_ON_OPEN.get(tag)
         if closeable:
             while len(self.stack) > 1 and self.stack[-1][1] in closeable:
                 self.stack.pop()
@@ -143,10 +143,10 @@ class _Parser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
-        if tag in INLINE_TAGS:
+        if tag in _INLINE_TAGS:
             self._append(f"<{tag}>")
             return
-        if tag in VOID_ELEMENTS:
+        if tag in _VOID_ELEMENTS:
             self._new(tag, attrs)
             return
         self._close_implicit(tag)
@@ -155,10 +155,10 @@ class _Parser(HTMLParser):
 
     def handle_endtag(self, tag):
         tag = tag.lower()
-        if tag in INLINE_TAGS:
+        if tag in _INLINE_TAGS:
             self._append(f"</{tag}>")
             return
-        if tag in VOID_ELEMENTS:
+        if tag in _VOID_ELEMENTS:
             return
         for i in range(len(self.stack) - 1, 0, -1):
             if self.stack[i][1] == tag:
