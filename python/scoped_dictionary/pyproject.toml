@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "triordinal-scoped-dictionary"
-version = "1.0.0"
+version = "1.0.1"
 description = "Structured context for language models: give every piece of a document a permanent name, let settings flow down the structure, and show a model only what a question needs."
 readme = "README.md"
 requires-python = ">=3.10"
