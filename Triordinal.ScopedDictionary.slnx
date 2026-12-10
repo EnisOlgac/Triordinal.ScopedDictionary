@@ -1,2 +1,4 @@
 <Solution>
+  <Project Path="csharp/Triordinal.ScopedDictionary/Triordinal.ScopedDictionary.csproj" />
+  <Project Path="csharp/Triordinal.ScopedDictionary.Tests/Triordinal.ScopedDictionary.Tests.csproj" />
 </Solution>
