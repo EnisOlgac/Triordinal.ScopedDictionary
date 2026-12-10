@@ -1,5 +1,7 @@
 # Triordinal.ScopedDictionary
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073599.svg)](https://doi.org/10.5281/zenodo.25073599)
+
 ScopedDictionary is a dictionary for structured context. Every token of a context, such as a section of a document, a note of a register or an element of an HTML page, gets a fixed identity in the Canonical Triple-Graph (CTG). The structure of the context (what contains what, in which order) is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal). What belongs to a token (its text, its attributes, other data) is stored at addresses derived from its identity, and names defined at a token are inherited by everything below it.
 
 The same identities serve a language model: a selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, so the cached keys and values of a token, stored under its id, can be reused in every context that contains it. What this makes possible with a small language model is shown in [the experiments](showcases/EXPERIMENTS.md) (see also [Experiments](#experiments) below).
@@ -180,6 +182,10 @@ dotnet run --project csharp/Triordinal.ScopedDictionary.Tests
 
 - E. Olgac, *The Canonical Triple-Graph: A Structural Organization of the Positive Integers*, preprint, Zenodo, 2026, https://doi.org/10.5281/zenodo.17909390. The address space of the ids.
 - E. Olgac, "Topology and Structure of Directed Trees: An Incremental Encoding," *Artificial Intelligence*, IntechOpen, Dec. 11, 2025, https://doi.org/10.5772/intechopen.1013408. The method behind Triordinal DTree, which keeps the structure.
+
+## Citing
+
+To cite the software, use its Zenodo archive: E. Olgac, *Triordinal.ScopedDictionary*, Zenodo, 2026, https://doi.org/10.5281/zenodo.25073599 (all versions; the record of each version has its own DOI). GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff).
 
 ## License
 
