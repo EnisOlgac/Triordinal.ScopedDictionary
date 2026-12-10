@@ -1,0 +1,951 @@
+{
+ "header": "Reference notes from the group register of the fictional company Orsund. Rule: a case goes to the team named by its nearest enclosing group. To find it, go up from the case one group at a time until a group names a team. A chain is written like this: Q9Z > H7K > B2W > Ember.\n",
+ "meta": {
+  "kind": "reasoning",
+  "spines": 10,
+  "length": 5,
+  "items": 71,
+  "seed": 0
+ },
+ "items": [
+  {
+   "id": "M6B",
+   "parent": null,
+   "text": "Group M6B is the top group."
+  },
+  {
+   "id": "Q2J",
+   "parent": "M6B",
+   "text": "Group Q2J is part of group M6B. Its cases go to the Ember team."
+  },
+  {
+   "id": "E1T",
+   "parent": "Q2J",
+   "text": "Group E1T is part of group Q2J."
+  },
+  {
+   "id": "Z4R",
+   "parent": "E1T",
+   "text": "Group Z4R is part of group E1T."
+  },
+  {
+   "id": "W9E",
+   "parent": "Z4R",
+   "text": "Group W9E is part of group Z4R."
+  },
+  {
+   "id": "J1X",
+   "parent": "W9E",
+   "text": "Group J1X is part of group W9E. Its cases go to the Quill team."
+  },
+  {
+   "id": "C5P",
+   "parent": "J1X",
+   "text": "Group C5P is part of group J1X."
+  },
+  {
+   "id": "R1L",
+   "parent": "C5P",
+   "text": "Case R1L is part of group C5P."
+  },
+  {
+   "id": "T3R",
+   "parent": "M6B",
+   "text": "Group T3R is part of group M6B. Its cases go to the Juniper team."
+  },
+  {
+   "id": "P7Q",
+   "parent": "T3R",
+   "text": "Group P7Q is part of group T3R."
+  },
+  {
+   "id": "I0Z",
+   "parent": "P7Q",
+   "text": "Group I0Z is part of group P7Q."
+  },
+  {
+   "id": "R0C",
+   "parent": "I0Z",
+   "text": "Group R0C is part of group I0Z."
+  },
+  {
+   "id": "X6W",
+   "parent": "R0C",
+   "text": "Group X6W is part of group R0C."
+  },
+  {
+   "id": "Z0T",
+   "parent": "X6W",
+   "text": "Group Z0T is part of group X6W. Its cases go to the Quill team."
+  },
+  {
+   "id": "P5H",
+   "parent": "Z0T",
+   "text": "Case P5H is part of group Z0T."
+  },
+  {
+   "id": "W1G",
+   "parent": "M6B",
+   "text": "Group W1G is part of group M6B. Its cases go to the Harbor team."
+  },
+  {
+   "id": "S3H",
+   "parent": "W1G",
+   "text": "Group S3H is part of group W1G. Its cases go to the Juniper team."
+  },
+  {
+   "id": "Z2Z",
+   "parent": "S3H",
+   "text": "Group Z2Z is part of group S3H."
+  },
+  {
+   "id": "R7C",
+   "parent": "Z2Z",
+   "text": "Group R7C is part of group Z2Z."
+  },
+  {
+   "id": "C5Q",
+   "parent": "R7C",
+   "text": "Group C5Q is part of group R7C."
+  },
+  {
+   "id": "P1J",
+   "parent": "C5Q",
+   "text": "Group P1J is part of group C5Q."
+  },
+  {
+   "id": "R4W",
+   "parent": "P1J",
+   "text": "Case R4W is part of group P1J."
+  },
+  {
+   "id": "K8G",
+   "parent": "M6B",
+   "text": "Group K8G is part of group M6B. Its cases go to the Cobalt team."
+  },
+  {
+   "id": "Z9R",
+   "parent": "K8G",
+   "text": "Group Z9R is part of group K8G."
+  },
+  {
+   "id": "S4O",
+   "parent": "Z9R",
+   "text": "Group S4O is part of group Z9R."
+  },
+  {
+   "id": "C9Z",
+   "parent": "S4O",
+   "text": "Group C9Z is part of group S4O."
+  },
+  {
+   "id": "M5S",
+   "parent": "C9Z",
+   "text": "Group M5S is part of group C9Z."
+  },
+  {
+   "id": "H4F",
+   "parent": "M5S",
+   "text": "Group H4F is part of group M5S. Its cases go to the Quill team."
+  },
+  {
+   "id": "G2B",
+   "parent": "H4F",
+   "text": "Case G2B is part of group H4F."
+  },
+  {
+   "id": "P1C",
+   "parent": "M6B",
+   "text": "Group P1C is part of group M6B. Its cases go to the Cobalt team."
+  },
+  {
+   "id": "V2E",
+   "parent": "P1C",
+   "text": "Group V2E is part of group P1C."
+  },
+  {
+   "id": "B1W",
+   "parent": "V2E",
+   "text": "Group B1W is part of group V2E."
+  },
+  {
+   "id": "R6W",
+   "parent": "B1W",
+   "text": "Group R6W is part of group B1W."
+  },
+  {
+   "id": "Q4Q",
+   "parent": "R6W",
+   "text": "Group Q4Q is part of group R6W. Its cases go to the Quill team."
+  },
+  {
+   "id": "Z3G",
+   "parent": "Q4Q",
+   "text": "Group Z3G is part of group Q4Q."
+  },
+  {
+   "id": "V9N",
+   "parent": "Z3G",
+   "text": "Case V9N is part of group Z3G."
+  },
+  {
+   "id": "O7V",
+   "parent": "M6B",
+   "text": "Group O7V is part of group M6B. Its cases go to the Lantern team."
+  },
+  {
+   "id": "U5C",
+   "parent": "O7V",
+   "text": "Group U5C is part of group O7V."
+  },
+  {
+   "id": "K9D",
+   "parent": "U5C",
+   "text": "Group K9D is part of group U5C."
+  },
+  {
+   "id": "P9U",
+   "parent": "K9D",
+   "text": "Group P9U is part of group K9D. Its cases go to the Ember team."
+  },
+  {
+   "id": "K3H",
+   "parent": "P9U",
+   "text": "Group K3H is part of group P9U."
+  },
+  {
+   "id": "A4D",
+   "parent": "K3H",
+   "text": "Group A4D is part of group K3H."
+  },
+  {
+   "id": "W3L",
+   "parent": "A4D",
+   "text": "Case W3L is part of group A4D."
+  },
+  {
+   "id": "N0D",
+   "parent": "M6B",
+   "text": "Group N0D is part of group M6B. Its cases go to the Harbor team."
+  },
+  {
+   "id": "Z2W",
+   "parent": "N0D",
+   "text": "Group Z2W is part of group N0D."
+  },
+  {
+   "id": "H0S",
+   "parent": "Z2W",
+   "text": "Group H0S is part of group Z2W. Its cases go to the Ember team."
+  },
+  {
+   "id": "U8T",
+   "parent": "H0S",
+   "text": "Group U8T is part of group H0S."
+  },
+  {
+   "id": "V1A",
+   "parent": "U8T",
+   "text": "Group V1A is part of group U8T."
+  },
+  {
+   "id": "D3T",
+   "parent": "V1A",
+   "text": "Group D3T is part of group V1A."
+  },
+  {
+   "id": "S1M",
+   "parent": "D3T",
+   "text": "Case S1M is part of group D3T."
+  },
+  {
+   "id": "D0T",
+   "parent": "M6B",
+   "text": "Group D0T is part of group M6B. Its cases go to the Juniper team."
+  },
+  {
+   "id": "A3F",
+   "parent": "D0T",
+   "text": "Group A3F is part of group D0T."
+  },
+  {
+   "id": "W1P",
+   "parent": "A3F",
+   "text": "Group W1P is part of group A3F."
+  },
+  {
+   "id": "G0V",
+   "parent": "W1P",
+   "text": "Group G0V is part of group W1P. Its cases go to the Quill team."
+  },
+  {
+   "id": "A8N",
+   "parent": "G0V",
+   "text": "Group A8N is part of group G0V."
+  },
+  {
+   "id": "T1I",
+   "parent": "A8N",
+   "text": "Group T1I is part of group A8N."
+  },
+  {
+   "id": "C3C",
+   "parent": "T1I",
+   "text": "Case C3C is part of group T1I."
+  },
+  {
+   "id": "L6F",
+   "parent": "M6B",
+   "text": "Group L6F is part of group M6B. Its cases go to the Harbor team."
+  },
+  {
+   "id": "B8O",
+   "parent": "L6F",
+   "text": "Group B8O is part of group L6F."
+  },
+  {
+   "id": "B9D",
+   "parent": "B8O",
+   "text": "Group B9D is part of group B8O. Its cases go to the Quill team."
+  },
+  {
+   "id": "W6G",
+   "parent": "B9D",
+   "text": "Group W6G is part of group B9D."
+  },
+  {
+   "id": "I5X",
+   "parent": "W6G",
+   "text": "Group I5X is part of group W6G."
+  },
+  {
+   "id": "P9F",
+   "parent": "I5X",
+   "text": "Group P9F is part of group I5X."
+  },
+  {
+   "id": "W3Y",
+   "parent": "P9F",
+   "text": "Case W3Y is part of group P9F."
+  },
+  {
+   "id": "F5Q",
+   "parent": "M6B",
+   "text": "Group F5Q is part of group M6B. Its cases go to the Juniper team."
+  },
+  {
+   "id": "I1T",
+   "parent": "F5Q",
+   "text": "Group I1T is part of group F5Q. Its cases go to the Harbor team."
+  },
+  {
+   "id": "O2A",
+   "parent": "I1T",
+   "text": "Group O2A is part of group I1T."
+  },
+  {
+   "id": "P6S",
+   "parent": "O2A",
+   "text": "Group P6S is part of group O2A."
+  },
+  {
+   "id": "Q4U",
+   "parent": "P6S",
+   "text": "Group Q4U is part of group P6S."
+  },
+  {
+   "id": "L6V",
+   "parent": "Q4U",
+   "text": "Group L6V is part of group Q4U."
+  },
+  {
+   "id": "I2R",
+   "parent": "L6V",
+   "text": "Case I2R is part of group L6V."
+  }
+ ],
+ "questions": [
+  {
+   "type": "up",
+   "q": "Which team handles case R1L?",
+   "scope": "R1L",
+   "hops": 2,
+   "options": [
+    "Juniper",
+    "Cobalt",
+    "Ember",
+    "Quill"
+   ],
+   "answer": 3,
+   "path": [
+    "C5P",
+    "J1X",
+    "Quill"
+   ],
+   "spine": 0
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case P5H?",
+   "scope": "P5H",
+   "hops": 1,
+   "options": [
+    "Quill",
+    "Ember",
+    "Harbor",
+    "Juniper"
+   ],
+   "answer": 0,
+   "path": [
+    "Z0T",
+    "Quill"
+   ],
+   "spine": 1
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case R4W?",
+   "scope": "R4W",
+   "hops": 5,
+   "options": [
+    "Harbor",
+    "Juniper",
+    "Cobalt",
+    "Ember"
+   ],
+   "answer": 1,
+   "path": [
+    "P1J",
+    "C5Q",
+    "R7C",
+    "Z2Z",
+    "S3H",
+    "Juniper"
+   ],
+   "spine": 2
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case G2B?",
+   "scope": "G2B",
+   "hops": 1,
+   "options": [
+    "Cobalt",
+    "Quill",
+    "Ember",
+    "Lantern"
+   ],
+   "answer": 1,
+   "path": [
+    "H4F",
+    "Quill"
+   ],
+   "spine": 3
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case V9N?",
+   "scope": "V9N",
+   "hops": 2,
+   "options": [
+    "Quill",
+    "Ember",
+    "Harbor",
+    "Cobalt"
+   ],
+   "answer": 0,
+   "path": [
+    "Z3G",
+    "Q4Q",
+    "Quill"
+   ],
+   "spine": 4
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case W3L?",
+   "scope": "W3L",
+   "hops": 3,
+   "options": [
+    "Ember",
+    "Harbor",
+    "Quill",
+    "Lantern"
+   ],
+   "answer": 0,
+   "path": [
+    "A4D",
+    "K3H",
+    "P9U",
+    "Ember"
+   ],
+   "spine": 5
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case S1M?",
+   "scope": "S1M",
+   "hops": 4,
+   "options": [
+    "Juniper",
+    "Harbor",
+    "Ember",
+    "Cobalt"
+   ],
+   "answer": 2,
+   "path": [
+    "D3T",
+    "V1A",
+    "U8T",
+    "H0S",
+    "Ember"
+   ],
+   "spine": 6
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case C3C?",
+   "scope": "C3C",
+   "hops": 3,
+   "options": [
+    "Cobalt",
+    "Juniper",
+    "Ember",
+    "Quill"
+   ],
+   "answer": 3,
+   "path": [
+    "T1I",
+    "A8N",
+    "G0V",
+    "Quill"
+   ],
+   "spine": 7
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case W3Y?",
+   "scope": "W3Y",
+   "hops": 4,
+   "options": [
+    "Quill",
+    "Lantern",
+    "Ember",
+    "Harbor"
+   ],
+   "answer": 0,
+   "path": [
+    "P9F",
+    "I5X",
+    "W6G",
+    "B9D",
+    "Quill"
+   ],
+   "spine": 8
+  },
+  {
+   "type": "up",
+   "q": "Which team handles case I2R?",
+   "scope": "I2R",
+   "hops": 5,
+   "options": [
+    "Harbor",
+    "Lantern",
+    "Juniper",
+    "Cobalt"
+   ],
+   "answer": 0,
+   "path": [
+    "L6V",
+    "Q4U",
+    "P6S",
+    "O2A",
+    "I1T",
+    "Harbor"
+   ],
+   "spine": 9
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "R4W",
+    "I2R",
+    "W3L",
+    "C3C"
+   ],
+   "hops": 3,
+   "options": [
+    "R4W",
+    "I2R",
+    "W3L",
+    "C3C"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "I2R",
+    "W3L",
+    "R1L",
+    "S1M"
+   ],
+   "hops": 2,
+   "options": [
+    "I2R",
+    "W3L",
+    "R1L",
+    "S1M"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "I2R",
+    "S1M",
+    "R1L",
+    "R4W"
+   ],
+   "hops": 2,
+   "options": [
+    "I2R",
+    "S1M",
+    "R1L",
+    "R4W"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "R4W",
+    "I2R",
+    "S1M",
+    "V9N"
+   ],
+   "hops": 2,
+   "options": [
+    "R4W",
+    "I2R",
+    "S1M",
+    "V9N"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "W3L",
+    "S1M",
+    "R4W",
+    "P5H"
+   ],
+   "hops": 1,
+   "options": [
+    "W3L",
+    "S1M",
+    "R4W",
+    "P5H"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "S1M",
+    "I2R",
+    "W3Y",
+    "R4W"
+   ],
+   "hops": 4,
+   "options": [
+    "S1M",
+    "I2R",
+    "W3Y",
+    "R4W"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "I2R",
+    "R1L",
+    "W3L",
+    "S1M"
+   ],
+   "hops": 2,
+   "options": [
+    "I2R",
+    "R1L",
+    "W3L",
+    "S1M"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Harbor team handle?",
+   "scope": [
+    "W3Y",
+    "I2R",
+    "C3C",
+    "W3L"
+   ],
+   "hops": 5,
+   "options": [
+    "W3Y",
+    "I2R",
+    "C3C",
+    "W3L"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "I2R",
+    "S1M",
+    "W3L",
+    "G2B"
+   ],
+   "hops": 1,
+   "options": [
+    "I2R",
+    "S1M",
+    "W3L",
+    "G2B"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "down",
+   "q": "Which of these cases does the Quill team handle?",
+   "scope": [
+    "W3L",
+    "I2R",
+    "S1M",
+    "V9N"
+   ],
+   "hops": 2,
+   "options": [
+    "W3L",
+    "I2R",
+    "S1M",
+    "V9N"
+   ],
+   "answer": 3
+  }
+ ],
+ "spines": [
+  {
+   "case": "R1L",
+   "groups": [
+    "Q2J",
+    "E1T",
+    "Z4R",
+    "W9E",
+    "J1X",
+    "C5P"
+   ],
+   "hops": 2,
+   "team": "Quill",
+   "rival": "Ember",
+   "path": [
+    "C5P",
+    "J1X",
+    "Quill"
+   ]
+  },
+  {
+   "case": "P5H",
+   "groups": [
+    "T3R",
+    "P7Q",
+    "I0Z",
+    "R0C",
+    "X6W",
+    "Z0T"
+   ],
+   "hops": 1,
+   "team": "Quill",
+   "rival": "Juniper",
+   "path": [
+    "Z0T",
+    "Quill"
+   ]
+  },
+  {
+   "case": "R4W",
+   "groups": [
+    "W1G",
+    "S3H",
+    "Z2Z",
+    "R7C",
+    "C5Q",
+    "P1J"
+   ],
+   "hops": 5,
+   "team": "Juniper",
+   "rival": "Harbor",
+   "path": [
+    "P1J",
+    "C5Q",
+    "R7C",
+    "Z2Z",
+    "S3H",
+    "Juniper"
+   ]
+  },
+  {
+   "case": "G2B",
+   "groups": [
+    "K8G",
+    "Z9R",
+    "S4O",
+    "C9Z",
+    "M5S",
+    "H4F"
+   ],
+   "hops": 1,
+   "team": "Quill",
+   "rival": "Cobalt",
+   "path": [
+    "H4F",
+    "Quill"
+   ]
+  },
+  {
+   "case": "V9N",
+   "groups": [
+    "P1C",
+    "V2E",
+    "B1W",
+    "R6W",
+    "Q4Q",
+    "Z3G"
+   ],
+   "hops": 2,
+   "team": "Quill",
+   "rival": "Cobalt",
+   "path": [
+    "Z3G",
+    "Q4Q",
+    "Quill"
+   ]
+  },
+  {
+   "case": "W3L",
+   "groups": [
+    "O7V",
+    "U5C",
+    "K9D",
+    "P9U",
+    "K3H",
+    "A4D"
+   ],
+   "hops": 3,
+   "team": "Ember",
+   "rival": "Lantern",
+   "path": [
+    "A4D",
+    "K3H",
+    "P9U",
+    "Ember"
+   ]
+  },
+  {
+   "case": "S1M",
+   "groups": [
+    "N0D",
+    "Z2W",
+    "H0S",
+    "U8T",
+    "V1A",
+    "D3T"
+   ],
+   "hops": 4,
+   "team": "Ember",
+   "rival": "Harbor",
+   "path": [
+    "D3T",
+    "V1A",
+    "U8T",
+    "H0S",
+    "Ember"
+   ]
+  },
+  {
+   "case": "C3C",
+   "groups": [
+    "D0T",
+    "A3F",
+    "W1P",
+    "G0V",
+    "A8N",
+    "T1I"
+   ],
+   "hops": 3,
+   "team": "Quill",
+   "rival": "Juniper",
+   "path": [
+    "T1I",
+    "A8N",
+    "G0V",
+    "Quill"
+   ]
+  },
+  {
+   "case": "W3Y",
+   "groups": [
+    "L6F",
+    "B8O",
+    "B9D",
+    "W6G",
+    "I5X",
+    "P9F"
+   ],
+   "hops": 4,
+   "team": "Quill",
+   "rival": "Harbor",
+   "path": [
+    "P9F",
+    "I5X",
+    "W6G",
+    "B9D",
+    "Quill"
+   ]
+  },
+  {
+   "case": "I2R",
+   "groups": [
+    "F5Q",
+    "I1T",
+    "O2A",
+    "P6S",
+    "Q4U",
+    "L6V"
+   ],
+   "hops": 5,
+   "team": "Harbor",
+   "rival": "Juniper",
+   "path": [
+    "L6V",
+    "Q4U",
+    "P6S",
+    "O2A",
+    "I1T",
+    "Harbor"
+   ]
+  }
+ ]
+}

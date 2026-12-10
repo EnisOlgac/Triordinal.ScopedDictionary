@@ -1,0 +1,4 @@
+numpy
+torch
+transformers
+triordinal-dtree>=3.1.0,<4

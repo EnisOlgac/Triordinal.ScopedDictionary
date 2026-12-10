@@ -1,0 +1,617 @@
+{
+ "header": "Reference notes from the group register of the fictional company Orsund. Rule: a case goes to the team named by its nearest enclosing group.\n",
+ "meta": {
+  "kind": "chain",
+  "depth": 5,
+  "branching": 2,
+  "items": 63,
+  "seed": 1
+ },
+ "items": [
+  {
+   "id": "L4A",
+   "parent": null,
+   "text": "Group L4A is the top group. Its cases go to the Ember team."
+  },
+  {
+   "id": "F7M",
+   "parent": "L4A",
+   "text": "Group F7M is part of group L4A."
+  },
+  {
+   "id": "O8I",
+   "parent": "L4A",
+   "text": "Group O8I is part of group L4A. Its cases go to the Cobalt team."
+  },
+  {
+   "id": "V4Z",
+   "parent": "F7M",
+   "text": "Group V4Z is part of group F7M."
+  },
+  {
+   "id": "T1L",
+   "parent": "F7M",
+   "text": "Group T1L is part of group F7M. Its cases go to the Cobalt team."
+  },
+  {
+   "id": "S5P",
+   "parent": "O8I",
+   "text": "Group S5P is part of group O8I."
+  },
+  {
+   "id": "P2R",
+   "parent": "O8I",
+   "text": "Group P2R is part of group O8I. Its cases go to the Quill team."
+  },
+  {
+   "id": "Q8F",
+   "parent": "V4Z",
+   "text": "Group Q8F is part of group V4Z."
+  },
+  {
+   "id": "X1I",
+   "parent": "V4Z",
+   "text": "Group X1I is part of group V4Z."
+  },
+  {
+   "id": "H4P",
+   "parent": "T1L",
+   "text": "Group H4P is part of group T1L."
+  },
+  {
+   "id": "E7W",
+   "parent": "T1L",
+   "text": "Group E7W is part of group T1L."
+  },
+  {
+   "id": "E6G",
+   "parent": "S5P",
+   "text": "Group E6G is part of group S5P. Its cases go to the Lantern team."
+  },
+  {
+   "id": "D8Y",
+   "parent": "S5P",
+   "text": "Group D8Y is part of group S5P."
+  },
+  {
+   "id": "P6B",
+   "parent": "P2R",
+   "text": "Group P6B is part of group P2R. Its cases go to the Ember team."
+  },
+  {
+   "id": "E2E",
+   "parent": "P2R",
+   "text": "Group E2E is part of group P2R."
+  },
+  {
+   "id": "B3I",
+   "parent": "Q8F",
+   "text": "Group B3I is part of group Q8F."
+  },
+  {
+   "id": "I9G",
+   "parent": "Q8F",
+   "text": "Group I9G is part of group Q8F. Its cases go to the Harbor team."
+  },
+  {
+   "id": "I7C",
+   "parent": "X1I",
+   "text": "Group I7C is part of group X1I. Its cases go to the Quill team."
+  },
+  {
+   "id": "F2F",
+   "parent": "X1I",
+   "text": "Group F2F is part of group X1I."
+  },
+  {
+   "id": "O4O",
+   "parent": "H4P",
+   "text": "Group O4O is part of group H4P. Its cases go to the Quill team."
+  },
+  {
+   "id": "O0Y",
+   "parent": "H4P",
+   "text": "Group O0Y is part of group H4P."
+  },
+  {
+   "id": "W1Y",
+   "parent": "E7W",
+   "text": "Group W1Y is part of group E7W."
+  },
+  {
+   "id": "C9E",
+   "parent": "E7W",
+   "text": "Group C9E is part of group E7W. Its cases go to the Harbor team."
+  },
+  {
+   "id": "Q9S",
+   "parent": "E6G",
+   "text": "Group Q9S is part of group E6G."
+  },
+  {
+   "id": "K8R",
+   "parent": "E6G",
+   "text": "Group K8R is part of group E6G."
+  },
+  {
+   "id": "H2K",
+   "parent": "D8Y",
+   "text": "Group H2K is part of group D8Y."
+  },
+  {
+   "id": "O2O",
+   "parent": "D8Y",
+   "text": "Group O2O is part of group D8Y."
+  },
+  {
+   "id": "F7P",
+   "parent": "P6B",
+   "text": "Group F7P is part of group P6B."
+  },
+  {
+   "id": "B2V",
+   "parent": "P6B",
+   "text": "Group B2V is part of group P6B."
+  },
+  {
+   "id": "K2N",
+   "parent": "E2E",
+   "text": "Group K2N is part of group E2E. Its cases go to the Ember team."
+  },
+  {
+   "id": "S4K",
+   "parent": "E2E",
+   "text": "Group S4K is part of group E2E. Its cases go to the Juniper team."
+  },
+  {
+   "id": "R6S",
+   "parent": "B3I",
+   "text": "Case R6S is part of group B3I."
+  },
+  {
+   "id": "S8K",
+   "parent": "B3I",
+   "text": "Case S8K is part of group B3I."
+  },
+  {
+   "id": "B1Z",
+   "parent": "I9G",
+   "text": "Case B1Z is part of group I9G."
+  },
+  {
+   "id": "F5J",
+   "parent": "I9G",
+   "text": "Case F5J is part of group I9G."
+  },
+  {
+   "id": "E7A",
+   "parent": "I7C",
+   "text": "Case E7A is part of group I7C."
+  },
+  {
+   "id": "N9D",
+   "parent": "I7C",
+   "text": "Case N9D is part of group I7C."
+  },
+  {
+   "id": "Q6X",
+   "parent": "F2F",
+   "text": "Case Q6X is part of group F2F."
+  },
+  {
+   "id": "B9F",
+   "parent": "F2F",
+   "text": "Case B9F is part of group F2F."
+  },
+  {
+   "id": "W4J",
+   "parent": "O4O",
+   "text": "Case W4J is part of group O4O."
+  },
+  {
+   "id": "X8L",
+   "parent": "O4O",
+   "text": "Case X8L is part of group O4O."
+  },
+  {
+   "id": "E9T",
+   "parent": "O0Y",
+   "text": "Case E9T is part of group O0Y."
+  },
+  {
+   "id": "K4Z",
+   "parent": "O0Y",
+   "text": "Case K4Z is part of group O0Y."
+  },
+  {
+   "id": "U3Z",
+   "parent": "W1Y",
+   "text": "Case U3Z is part of group W1Y."
+  },
+  {
+   "id": "E9M",
+   "parent": "W1Y",
+   "text": "Case E9M is part of group W1Y."
+  },
+  {
+   "id": "A1R",
+   "parent": "C9E",
+   "text": "Case A1R is part of group C9E."
+  },
+  {
+   "id": "Y3N",
+   "parent": "C9E",
+   "text": "Case Y3N is part of group C9E."
+  },
+  {
+   "id": "Y7I",
+   "parent": "Q9S",
+   "text": "Case Y7I is part of group Q9S."
+  },
+  {
+   "id": "R4Z",
+   "parent": "Q9S",
+   "text": "Case R4Z is part of group Q9S."
+  },
+  {
+   "id": "U9L",
+   "parent": "K8R",
+   "text": "Case U9L is part of group K8R."
+  },
+  {
+   "id": "D0W",
+   "parent": "K8R",
+   "text": "Case D0W is part of group K8R."
+  },
+  {
+   "id": "I6V",
+   "parent": "H2K",
+   "text": "Case I6V is part of group H2K."
+  },
+  {
+   "id": "O5M",
+   "parent": "H2K",
+   "text": "Case O5M is part of group H2K."
+  },
+  {
+   "id": "N2L",
+   "parent": "O2O",
+   "text": "Case N2L is part of group O2O."
+  },
+  {
+   "id": "E8V",
+   "parent": "O2O",
+   "text": "Case E8V is part of group O2O."
+  },
+  {
+   "id": "X8A",
+   "parent": "F7P",
+   "text": "Case X8A is part of group F7P."
+  },
+  {
+   "id": "B1S",
+   "parent": "F7P",
+   "text": "Case B1S is part of group F7P."
+  },
+  {
+   "id": "L3B",
+   "parent": "B2V",
+   "text": "Case L3B is part of group B2V."
+  },
+  {
+   "id": "I1P",
+   "parent": "B2V",
+   "text": "Case I1P is part of group B2V."
+  },
+  {
+   "id": "D6Y",
+   "parent": "K2N",
+   "text": "Case D6Y is part of group K2N."
+  },
+  {
+   "id": "I5A",
+   "parent": "K2N",
+   "text": "Case I5A is part of group K2N."
+  },
+  {
+   "id": "D0I",
+   "parent": "S4K",
+   "text": "Case D0I is part of group S4K."
+  },
+  {
+   "id": "V5J",
+   "parent": "S4K",
+   "text": "Case V5J is part of group S4K."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Which team handles case Y3N?",
+   "scope": "Y3N",
+   "hops": 1,
+   "options": [
+    "Ember",
+    "Cobalt",
+    "Lantern",
+    "Harbor"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case F5J?",
+   "scope": "F5J",
+   "hops": 1,
+   "options": [
+    "Quill",
+    "Ember",
+    "Lantern",
+    "Harbor"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case V5J?",
+   "scope": "V5J",
+   "hops": 1,
+   "options": [
+    "Juniper",
+    "Quill",
+    "Ember",
+    "Cobalt"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case I5A?",
+   "scope": "I5A",
+   "hops": 1,
+   "options": [
+    "Harbor",
+    "Ember",
+    "Cobalt",
+    "Quill"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team handles case W4J?",
+   "scope": "W4J",
+   "hops": 1,
+   "options": [
+    "Cobalt",
+    "Harbor",
+    "Ember",
+    "Quill"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case A1R?",
+   "scope": "A1R",
+   "hops": 1,
+   "options": [
+    "Ember",
+    "Cobalt",
+    "Lantern",
+    "Harbor"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case L3B?",
+   "scope": "L3B",
+   "hops": 2,
+   "options": [
+    "Ember",
+    "Quill",
+    "Harbor",
+    "Cobalt"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case Y7I?",
+   "scope": "Y7I",
+   "hops": 2,
+   "options": [
+    "Lantern",
+    "Ember",
+    "Cobalt",
+    "Harbor"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case R4Z?",
+   "scope": "R4Z",
+   "hops": 2,
+   "options": [
+    "Lantern",
+    "Harbor",
+    "Cobalt",
+    "Ember"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case X8A?",
+   "scope": "X8A",
+   "hops": 2,
+   "options": [
+    "Ember",
+    "Quill",
+    "Cobalt",
+    "Harbor"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case I1P?",
+   "scope": "I1P",
+   "hops": 2,
+   "options": [
+    "Harbor",
+    "Ember",
+    "Quill",
+    "Cobalt"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team handles case B1S?",
+   "scope": "B1S",
+   "hops": 2,
+   "options": [
+    "Harbor",
+    "Quill",
+    "Ember",
+    "Cobalt"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which team handles case E9M?",
+   "scope": "E9M",
+   "hops": 3,
+   "options": [
+    "Harbor",
+    "Cobalt",
+    "Lantern",
+    "Ember"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team handles case U3Z?",
+   "scope": "U3Z",
+   "hops": 3,
+   "options": [
+    "Lantern",
+    "Ember",
+    "Harbor",
+    "Cobalt"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case K4Z?",
+   "scope": "K4Z",
+   "hops": 3,
+   "options": [
+    "Harbor",
+    "Ember",
+    "Lantern",
+    "Cobalt"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case E9T?",
+   "scope": "E9T",
+   "hops": 3,
+   "options": [
+    "Lantern",
+    "Harbor",
+    "Cobalt",
+    "Ember"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which team handles case N2L?",
+   "scope": "N2L",
+   "hops": 4,
+   "options": [
+    "Ember",
+    "Harbor",
+    "Lantern",
+    "Cobalt"
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Which team handles case E8V?",
+   "scope": "E8V",
+   "hops": 4,
+   "options": [
+    "Lantern",
+    "Harbor",
+    "Cobalt",
+    "Ember"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which team handles case O5M?",
+   "scope": "O5M",
+   "hops": 4,
+   "options": [
+    "Ember",
+    "Cobalt",
+    "Lantern",
+    "Harbor"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team handles case I6V?",
+   "scope": "I6V",
+   "hops": 4,
+   "options": [
+    "Lantern",
+    "Ember",
+    "Cobalt",
+    "Harbor"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which team handles case B9F?",
+   "scope": "B9F",
+   "hops": 5,
+   "options": [
+    "Harbor",
+    "Ember",
+    "Quill",
+    "Lantern"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team handles case R6S?",
+   "scope": "R6S",
+   "hops": 5,
+   "options": [
+    "Ember",
+    "Lantern",
+    "Quill",
+    "Harbor"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case S8K?",
+   "scope": "S8K",
+   "hops": 5,
+   "options": [
+    "Ember",
+    "Harbor",
+    "Lantern",
+    "Quill"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which team handles case Q6X?",
+   "scope": "Q6X",
+   "hops": 5,
+   "options": [
+    "Lantern",
+    "Harbor",
+    "Ember",
+    "Quill"
+   ],
+   "answer": 2
+  }
+ ]
+}
