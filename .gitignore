@@ -227,3 +227,6 @@ bin/
 obj/
 .vs/
 *.user
+
+# Showcases: results of the run scripts
+showcases/results/

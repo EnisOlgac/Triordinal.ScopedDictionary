@@ -38,6 +38,18 @@ sd[34]                                   # "body": cell 1 of 17
 |---|---|---|---|
 | ScopedDictionary | triordinal-scoped-dictionary (triordinal.scoped_dictionary) | Triordinal.ScopedDictionary (Triordinal.ScopedDictionary) | Triordinal DTree, DList |
 
+## Experiments
+
+ScopedDictionary was tested on fictional group registers (nested groups, cases, and teams that a nearer group can override), with a small language model (Qwen2.5-0.5B) used as it is. The same questions were asked with the notes given to the model as one flat context and with ScopedDictionary deciding what the model sees.
+
+- **Stable names and reuse.** Every note has a fixed CTG id, so its cache is built once and reused in any combination of contexts, with the same result as a full pass.
+- **Only what the question needs.** When a question attends only to the path from the group that names the team down to the case, the model answers correctly; with the whole register in view it does not.
+- **Questions asked structurally.** Questions across several branches, set answers and lookups into a second structure are split into small questions, one per branch or hop, and joined outside the model. Asked this way, the answers were exact, and every doubtful one was flagged by a small margin.
+- **Addresses instead of positions.** An attribute such as `Cobalt.Lead` is an integer address, so the dictionary resolves `R4W.team.Lead` by arithmetic and the model reads one sentence per step.
+- **The model as translator and builder.** The model mostly finds which address a question asks for, but cannot be relied on to say that a question does not fit. Asked one note at a time, it rebuilt the registers from their prose notes so that every test question came out exact; with several notes in view, it did not.
+
+The runs, examples, and their limits are described in [showcases/EXPERIMENTS.md](showcases/EXPERIMENTS.md).
+
 ## Tests
 
 ```
