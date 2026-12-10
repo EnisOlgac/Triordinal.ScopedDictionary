@@ -150,10 +150,10 @@ dotnet build Triordinal.ScopedDictionary.slnx
 dotnet run --project csharp/Triordinal.ScopedDictionary.Tests
 ```
 
-## Reference
+## References
 
-E. Olgac, *The Canonical Triple-Graph: A Structural Organization of the Positive Integers*,
-preprint, Zenodo, 2026, https://doi.org/10.5281/zenodo.17909390.
+- E. Olgac, *The Canonical Triple-Graph: A Structural Organization of the Positive Integers*, preprint, Zenodo, 2026, https://doi.org/10.5281/zenodo.17909390. The address space of the ids.
+- E. Olgac, "Topology and Structure of Directed Trees: An Incremental Encoding," *Artificial Intelligence*, IntechOpen, Dec. 11, 2025, https://doi.org/10.5772/intechopen.1013408. The method behind Triordinal DTree, which keeps the structure.
 
 ## License
 

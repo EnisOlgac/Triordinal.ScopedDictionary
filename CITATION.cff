@@ -32,3 +32,13 @@ references:
       - family-names: Olgac
         given-names: Enis
     doi: "10.5281/zenodo.23760809"
+  - type: book-section
+    title: "Topology and Structure of Directed Trees: An Incremental Encoding"
+    authors:
+      - family-names: Olgac
+        given-names: Enis
+    collection-title: "Artificial Intelligence"
+    publisher:
+      name: IntechOpen
+    year: 2025
+    doi: "10.5772/intechopen.1013408"
