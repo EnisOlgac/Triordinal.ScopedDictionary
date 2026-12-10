@@ -6,7 +6,7 @@ ScopedDictionary keeps structured context in order: the sections of a document, 
 
 For a language model, it builds exactly the view a question needs: only the relevant pieces, in order, with their context. The model's work on a piece is computed once and reused wherever that piece appears. The structure is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal), the names are ids in the Canonical Triple-Graph.
 
-Version 1.0.0. A full description, the API at a glance and the experiments are in the [repository](https://github.com/EnisOlgac/Triordinal.ScopedDictionary).
+Version 1.0.1. A full description, the API at a glance and the experiments are in the [repository](https://github.com/EnisOlgac/Triordinal.ScopedDictionary).
 
 ```python
 from triordinal.scoped_dictionary import ROOT, child_of, next_exponent, parent_of, roots, value

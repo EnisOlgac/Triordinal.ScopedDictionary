@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Triordinal.ScopedDictionary</RootNamespace>
     <AssemblyName>Triordinal.ScopedDictionary</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Enis Olgac</Authors>
     <Description>Structured context for language models: give every piece of a document a permanent name, let settings flow down the structure, and show a model only what a question needs.</Description>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>

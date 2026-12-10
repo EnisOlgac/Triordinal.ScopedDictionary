@@ -29,4 +29,4 @@ from triordinal.scoped_dictionary.dictionary import ScopedDictionary
 __all__ = ["ScopedDictionary", "ROOT", "Address", "address_of", "block_index", "cell", "child_of",
            "children_exponents", "decode", "depth", "exponent_of", "first_exponent", "is_active",
            "next_exponent", "parent_of", "roots", "value"]
-__version__ = "1.0.0"
+__version__ = "1.0.1"

@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.0.0 (not yet released)
+## 1.0.1 (December 11, 2026)
+Documentation only; the code is unchanged from 1.0.0.
+- A description of what ScopedDictionary is good for: the README's opening, "What it is good for" and
+  "How it works, in short"; the one-line description on PyPI and NuGet; the title and abstract in
+  CITATION.cff (used by Zenodo).
+- README and CITATION.cff: the Zenodo DOI (all versions) 10.5281/zenodo.25073599.
+
+## 1.0.0 (December 10, 2026)
 First stable release. From 1.0.0 the public API below follows semantic versioning: it changes
 incompatibly only with a new major version.
 
