@@ -1,36 +1,124 @@
 # Triordinal.ScopedDictionary
 
-ScopedDictionary gives every token of a context an identity in the Canonical Triple-Graph
-(CTG) and keeps the structure of the context in [Triordinal DTree](https://github.com/EnisOlgac/Triordinal).
+ScopedDictionary is a dictionary for structured context. Every token of a context, such as a section of a document, a note of a register or an element of an HTML page, gets a fixed identity in the Canonical Triple-Graph (CTG). The structure of the context (what contains what, in which order) is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal). What belongs to a token (its text, its attributes, other data) is stored at addresses derived from its identity, and names defined at a token are inherited by everything below it.
 
-- **Identity.** A token is a node with a CTG address: the nested pair (parent address, exponent),
-  its integer (2^v m − 1)/3 computed on demand. The address is fixed a priori and the same in every
-  instance; separate contexts are separate children of the CTG root (5, 85, 341, 5461, …), so
-  contexts built apart can be merged without renaming. A token keeps its birth address when the
-  structure moves it.
-- **Pillars.** The even integers 2^e·v above a token v hold what belongs to it (text, attributes,
-  other data); an integer t decodes as v = t >> tzcnt(t), e = tzcnt(t).
-- **Structure.** Containment, reading order, moves and common ancestors come from Triordinal DTree.
-- **Model interface.** A selection of tokens becomes the input of a language model: model token
-  ids, an attention rule in which each token sees only its ancestors, and tree positions that
-  depend on the ancestry alone—so the cached keys and values of a token, stored under its id, are
-  valid in every context that contains its ancestors. Identical to the masks and positions of the
-  structctx experiments.
+The same identities serve a language model: a selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, so the cached keys and values of a token, stored under its id, can be reused in every context that contains it.
 
-Status: pre-release. Version 0.2.0: the address layer and the dictionary, in Python and C#.
+Status: pre-release, version 0.2.0, in Python and C#.
+
+## Identity: CTG ids
+
+The CTG is a fixed directed graph on the positive odd integers, the same in every instance. An odd m not divisible by 3 is *active*. For an active m and an exponent v ≥ 1 with 2^v·m ≡ 1 (mod 3), the odd integer (2^v·m − 1)/3 is a child of m: for m ≡ 1 (mod 3) the exponents are even, for m ≡ 2 (mod 3) odd. Consecutive children of m differ by n → 4n + 1. Every odd n other than 1 has exactly one parent, (3n + 1) >> tzcnt(3n + 1), and its exponent is tzcnt(3n + 1): parent and exponent are computed with shifts and adds.
+
+A token's id is the next active child of its parent when the token is created. Children divisible by 3 are skipped, because they could have no children of their own. Example: the children of 13 are 17, then 69 (divisible by 3, skipped), then 277. Every id is also an address, the nested pair (parent address, exponent) down to the root 1; `address_of(11)` gives ((((1, 4), 3), 2), 1).
+
+- **Contexts.** A context (a document, a session, a register) is a child of the root 1. Context number k always has the same id: 5, 85, 341, 5461, … for k = 0, 1, 2, 3. Contexts with different numbers have disjoint ids in every instance, so contexts built apart can be merged without renaming anything.
+- **Birth addresses.** A token keeps its id when the structure moves it. The id records where the token was created (`birth_parent`); the current parent comes from the structure (`parent`). New children of a moved token are still allocated in its own block, so ids stay unique.
+- **No reuse.** Ids are never reused, not even after a deletion.
+
+## Pillars: what belongs to a token
+
+Even integers are never tokens. Every even integer is 2^e·t for exactly one odd t and one e ≥ 1; these cells form the *pillar* of t. Cell e of token t is the integer t << e, and an integer decodes back as t = n >> tzcnt(n), e = tzcnt(n). The pillar holds what belongs to the token: by convention its text in cell 1 (the integer 2t), and whatever else an application stores in further cells. Content is therefore addressed by the token's identity and a small index, and the cells of different tokens never share an integer.
+
+## Structure
+
+The current structure is a Triordinal DTree whose vertices are named by the ids. It provides:
+
+- **Containment.** `is_ancestor(u, v)` is answered by DTree's reachability query, not by walking up from v.
+- **Reading order.** `reading_order()` and `subtree(t)` list tokens in document order; a subtree is a contiguous stretch of that order.
+- **Common ancestors.** `common_ancestor(tokens)` gives the deepest token containing all of them.
+- **Changes.** `add`, `add_after`, `add_before`, `move` (a token with its subtree, ids unchanged) and `delete` (a token with its subtree).
+
+## Definitions with inheritance
+
+`define(t, name, value)` binds a name at a token. `lookup(t, name)` returns the binding of the nearest token, from t up through its ancestors, that defines the name; a nearer definition overrides one further up. `defined_at(t, name)` returns the token whose definition applies. This is the scoping rule of nested blocks in programming languages, applied to any structured context: a group that names a team hands that team to everything below it until a lower group names another.
+
+## Model interface
+
+`build_view(sd, tokens, tokenize, ...)` turns a selection of tokens into the input of a language model. Each selected token is a *segment*: its text, split into model tokens by any tokenizer. The view gives, as plain lists:
+
+- **Input ids:** an optional header, then the segments in reading order, then an optional tail (a question, an answer).
+- **Attention:** a segment sees the header, its selected ancestors and itself; segments in different branches do not see each other.
+- **Positions:** a segment starts right after its nearest selected ancestor (`"tree"`, the default), or additionally `gap` positions further per block index j taken from its id (`"block"`), so that siblings start apart. Either way a segment's positions depend only on its ancestry and its own id.
+- **Cache keys:** each segment carries its dictionary id.
+
+Because a segment's attention and positions depend only on its ancestry, its cached keys and values are the same in every view with the same header and the same ancestors, also in another dictionary into which its context was merged. `with_tail(ids, sees=...)` appends a question that attends only to the named segments (for example `path(sd, t)`, a token and its ancestors), with the same result as a view of those segments alone. `scope(sd, t)` and `path(sd, t)` are the two built-in selections.
+
+## HTML front end
+
+`parse_html(html, sd=None, context=None)` reads an HTML document into a new context:
+
+- structural tags (html, body, div, p, …) become tokens;
+- inline tags (b, em, a, span, …) create no token and stay, as written, in the text of the enclosing element;
+- void tags (img, br, …) become tokens without children;
+- elements whose end tag may be omitted (li, p, td, …) are closed when a tag opens that ends them;
+- text is normalized (lower case, white space collapsed) and stored in cell 1, attributes as `name/value` in cells 2, 3, …
+
+The result keeps each token's tag and an index of attribute values, with `find_by_id`, `find_by_class`, `find_by_attr` and `find_by_attr_key`.
+
+## Examples
 
 ```python
-from triordinal.scoped_dictionary import ScopedDictionary
+from triordinal.scoped_dictionary import ScopedDictionary, decode
 
 sd = ScopedDictionary()
-doc = sd.open_context()                  # 5: context number 0, the same id in every instance
-html = sd.add(doc, {1: "html"})          # 13, its text in cell 1: the integer 26
-body = sd.add(html, {1: "body"})         # 17
-sd.define(doc, "lang", "en")
-sd.lookup(body, "lang")                  # "en": inherited from the nearest ancestor that defines it
-sd.common_ancestor([html, body])         # 13
-sd[34]                                   # "body": cell 1 of 17
+reg = sd.open_context(0)                                   # 5: context number 0, in every instance
+top = sd.add(reg, {1: "Group R4T is the top group."})      # 13
+grp = sd.add(top, {1: "Group T3I is part of group R4T."})  # 17
+case = sd.add(grp, {1: "Case G7X is part of group T3I."})  # 11
+other = sd.add(top, {1: "Group Q2J is part of group R4T."})  # 277 (69 is skipped)
+
+sd.define(top, "team", "Harbor")
+sd.define(grp, "team", "Cobalt")
+sd.lookup(case, "team")             # "Cobalt": the nearest definition overrides Harbor
+sd.defined_at(case, "team")         # 17
+sd.lookup(other, "team")            # "Harbor": inherited from 13
+sd[22]                              # cell 1 of 11: "Case G7X is part of group T3I."
+decode(22)                          # (11, 1)
+sd.is_ancestor(top, case)           # True
+sd.common_ancestor([case, other])   # 13
 ```
+
+```python
+from triordinal.scoped_dictionary.model import build_view, path
+
+tokenize = str.split                                       # a stand-in: in practice the model's tokenizer
+view = build_view(sd, path(sd, case), tokenize)
+[s.cache_key for s in view.segments]                       # [5, 13, 17, 11]
+question = view.with_tail(tokenize("Question: Which team handles case G7X?"), sees=[grp, case])
+```
+
+```python
+from triordinal.scoped_dictionary.html import parse_html
+
+doc = parse_html('<html><body><div id="main"><p>Hello <b>world</b></p></div></body></html>')
+div = doc.find_by_id("main")       # 11
+doc.attributes(div)                # ["id/main"], stored in cell 2: the integer 44
+p = doc.sd.children(div)[0]        # 7
+doc.text(p)                        # "hello <b>world</b>", in cell 1: the integer 14
+```
+
+## API at a glance
+
+| | Python | C# |
+|---|---|---|
+| Contexts | `open_context`, `contexts` | `OpenContext`, `Contexts` |
+| Tokens | `add`, `add_after`, `add_before`, `move`, `delete` | `Add`, `AddAfter`, `AddBefore`, `Move`, `Delete` |
+| Pillar cells | `set_cell`, `cell`, `cells`, `sd[n]` | `SetCell`, `Cell`, `Cells`, `sd[n]` |
+| Definitions | `define`, `undefine`, `lookup`, `defined_at` | `Define`, `Undefine`, `Lookup`, `TryLookup`, `DefinedAt` |
+| Structure | `parent`, `birth_parent`, `children`, `context_of`, `depth`, `is_ancestor`, `common_ancestor`, `subtree`, `reading_order` | `Parent`, `BirthParent`, `Children`, `ContextOf`, `Depth`, `IsAncestor`, `CommonAncestor`, `Subtree`, `ReadingOrder` |
+| Portable form | `to_dict`, `from_dict` (ids as decimal strings) | — |
+| Addresses | `address_of`, `parent_of`, `exponent_of`, `child_of`, `next_exponent`, `block_index`, `cell`, `decode`, `roots` | `Ctg.ParentOf`, `Ctg.ExponentOf`, `Ctg.ChildOf`, `Ctg.NextExponent`, `Ctg.BlockIndex`, `Ctg.Cell`, `Ctg.Roots`, `Address.Of` |
+| Model interface | `build_view`, `ModelView.with_tail`, `scope`, `path` | `Model.BuildView`, `ModelView.WithTail`, `Model.Scope`, `Model.Path` |
+| HTML front end | `parse_html` | `HtmlFrontEnd.Parse` |
+
+Ids are Python integers and C# `BigInteger`s: they grow with depth and with the number of siblings, about 0.75 bits per level and 3 bits per sibling.
+
+## What the package does not do
+
+- It does not run a language model. The model interface produces token ids, attention rules and positions as plain lists; loading a model, building caches and scoring answers are left to the application (the scripts in `showcases/` show one way).
+- It keeps trees. References between tokens, for example from a group to a team in another context, can be stored as ids in cells, but the dictionary does not follow them or answer questions across them.
+- The HTML front end is its only parser.
 
 ## Packages
 
@@ -55,6 +143,11 @@ The runs, examples, and their limits are described in [showcases/EXPERIMENTS.md]
 ```
 cd python/scoped_dictionary
 python -m unittest discover -s tests -v
+```
+
+```
+dotnet build Triordinal.ScopedDictionary.slnx
+dotnet run --project csharp/Triordinal.ScopedDictionary.Tests
 ```
 
 ## Reference
