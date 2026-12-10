@@ -2,7 +2,7 @@
 
 ScopedDictionary is a dictionary for structured context. Every token of a context, such as a section of a document, a note of a register or an element of an HTML page, gets a fixed identity in the Canonical Triple-Graph (CTG). The structure of the context (what contains what, in which order) is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal). What belongs to a token (its text, its attributes, other data) is stored at addresses derived from its identity, and names defined at a token are inherited by everything below it.
 
-The same identities serve a language model: a selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, so the cached keys and values of a token, stored under its id, can be reused in every context that contains it.
+The same identities serve a language model: a selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, so the cached keys and values of a token, stored under its id, can be reused in every context that contains it. What this makes possible with a small language model is shown in [the experiments](showcases/EXPERIMENTS.md) (see also [Experiments](#experiments) below).
 
 Status: pre-release, version 0.2.0, in Python and C#.
 
@@ -142,7 +142,7 @@ Ids are Python integers and C# `BigInteger`s: they grow with depth and with the 
 
 ## What the package does not do
 
-- It does not run a language model. The model interface produces token ids, attention rules and positions as plain lists; loading a model, building caches and scoring answers are left to the application (the scripts in `showcases/` show one way).
+- It does not run a language model. The model interface produces token ids, attention rules and positions as plain lists; loading a model, building caches and scoring answers are left to the application (the scripts in [`showcases/`](showcases/EXPERIMENTS.md) show one way).
 - It keeps trees. References between tokens, for example from a group to a team in another context, can be stored as ids in cells, but the dictionary does not follow them or answer questions across them.
 - The HTML front end is its only parser.
 
