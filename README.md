@@ -20,7 +20,10 @@ A token's id is the next active child of its parent when the token is created. C
 
 Even integers are never tokens. Every even integer is 2^e·n for exactly one odd n and one e ≥ 1, so **every odd integer has a pillar of its own**: the cells 2^e·n for e = 1, 2, 3, … This holds for every token, whatever its place in the structure (a context, a token with children, a token without children), and also for the odd integers divisible by 3 that are never allocated as tokens. Cell e of token t is the integer t << e, and an integer decodes back as t = n >> tzcnt(n), e = tzcnt(n).
 
-The pillar holds what belongs to the token: by convention its text in cell 1 (the integer 2t), and whatever else an application stores in further cells. Content is therefore addressed by the token's identity and a small index, and the cells of different tokens never share an integer.
+The pillar holds what belongs to the token. Content is addressed by the token's identity and a small index, and the cells of different tokens never share an integer.
+
+- **Cell 1 (the integer 2t) is the token's text: what a language model reads.** `build_view` turns the text in cell 1 into model tokens (unless a `text` function is given), and the HTML front end stores each element's text there.
+- **Cells 2, 3, … (4t, 8t, …) hold everything else:** attributes, links to other tokens, any data an application keeps. The dictionary stores and returns them, but a model view does not read them; the HTML front end puts an element's attributes there, as `name/value`.
 
 ## Structure
 
