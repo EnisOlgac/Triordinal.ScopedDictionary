@@ -10,6 +10,11 @@ authors:
 repository-code: "https://github.com/EnisOlgac/Triordinal.ScopedDictionary"
 license: AGPL-3.0-only
 version: "1.0.0"
+doi: "10.5281/zenodo.25073599"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25073599"
+    description: "Zenodo archive, all versions"
 keywords:
   - structured context
   - canonical triple-graph
