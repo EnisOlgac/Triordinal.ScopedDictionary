@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "triordinal-structured-dictionary"
+name = "triordinal-scoped-dictionary"
 version = "0.2.0"
-description = "StructuredDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree"
+description = "ScopedDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0-only OR LicenseRef-Commercial" }
@@ -24,10 +24,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/EnisOlgac/Triordinal.StructuredDictionary"
+Homepage = "https://github.com/EnisOlgac/Triordinal.ScopedDictionary"
 "CTG paper" = "https://doi.org/10.5281/zenodo.17909390"
 Triordinal = "https://github.com/EnisOlgac/Triordinal"
 
 [tool.setuptools.packages.find]
-include = ["triordinal.structured_dictionary*"]
+include = ["triordinal.scoped_dictionary*"]
 namespaces = true

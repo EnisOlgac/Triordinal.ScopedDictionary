@@ -19,8 +19,8 @@ import numpy as np                                                          # no
 from structctx.context import ANSWER, HEADER, QUERY, encode, tree_mask, tree_positions  # noqa: E402
 from structctx.tree import tree_from_items                                  # noqa: E402
 
-from triordinal.structured_dictionary import StructuredDictionary          # noqa: E402
-from triordinal.structured_dictionary.model import build_view              # noqa: E402
+from triordinal.scoped_dictionary import ScopedDictionary          # noqa: E402
+from triordinal.scoped_dictionary.model import build_view              # noqa: E402
 
 
 def tok(text):
@@ -43,7 +43,7 @@ for f in sorted(glob.glob(os.path.join(root, "data", "*.json"))):
     lay = encode(tok, segs, [])
     m1, p1 = tree_mask(lay, tree), tree_positions(lay, tree, order)
 
-    sd, ids = StructuredDictionary(), {}
+    sd, ids = ScopedDictionary(), {}
     for n in order:                                                         # parents first, children in order
         p = tree.parent[n]
         ids[n] = sd.open_context() if p is None else sd.add(ids[p])

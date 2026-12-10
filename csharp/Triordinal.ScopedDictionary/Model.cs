@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Triordinal.StructuredDictionary;
+namespace Triordinal.ScopedDictionary;
 
 /// <summary>A dictionary token in a model view: its model tokens, positions and coordinates.</summary>
 public sealed record Segment(
@@ -17,8 +17,8 @@ public sealed record Segment(
 }
 
 /// <summary>
-/// Tokens of a StructuredDictionary as the input of a language model; mirrors
-/// triordinal.structured_dictionary.model (Python), see its docstring. Causal attention in which a
+/// Tokens of a ScopedDictionary as the input of a language model; mirrors
+/// triordinal.scoped_dictionary.model (Python), see its docstring. Causal attention in which a
 /// segment's model tokens see the header and the model tokens of the segment's selected ancestors
 /// and of itself (header and tail see everything before them); tree positions (a segment starts
 /// right after its nearest selected ancestor's span), so a segment's keys, values and positions
@@ -125,7 +125,7 @@ public static class Model
 {
     /// <summary>The view of the selected tokens (any order; duplicates ignored). The text of a token
     /// is text(t) (default: its cell 1), followed by separator, tokenized by tokenize.</summary>
-    public static ModelView BuildView(StructuredDictionary sd, IEnumerable<BigInteger> tokens,
+    public static ModelView BuildView(ScopedDictionary sd, IEnumerable<BigInteger> tokens,
                                       Func<string, IList<int>> tokenize, IEnumerable<int>? header = null,
                                       Func<BigInteger, string>? text = null, string separator = "",
                                       PositionScheme positions = PositionScheme.Tree, int gap = 64)
@@ -165,7 +165,7 @@ public static class Model
     }
 
     /// <summary>t's ancestors within its context and t's subtree, in reading order.</summary>
-    public static List<BigInteger> Scope(StructuredDictionary sd, BigInteger t)
+    public static List<BigInteger> Scope(ScopedDictionary sd, BigInteger t)
     {
         var up = new List<BigInteger>();
         for (var p = sd.Parent(t); p is not null; p = sd.Parent(p.Value)) up.Add(p.Value);
@@ -175,7 +175,7 @@ public static class Model
     }
 
     /// <summary>t and its ancestors within its context, top first.</summary>
-    public static List<BigInteger> Path(StructuredDictionary sd, BigInteger t)
+    public static List<BigInteger> Path(ScopedDictionary sd, BigInteger t)
     {
         var output = new List<BigInteger> { t };
         for (var p = sd.Parent(t); p is not null; p = sd.Parent(p.Value)) output.Add(p.Value);

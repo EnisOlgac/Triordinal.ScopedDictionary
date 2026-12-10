@@ -7,9 +7,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from triordinal.structured_dictionary import StructuredDictionary, block_index  # noqa: E402
-from triordinal.structured_dictionary.html import parse_html                    # noqa: E402
-from triordinal.structured_dictionary.model import HEADER, TAIL, build_view, path, scope  # noqa: E402
+from triordinal.scoped_dictionary import ScopedDictionary, block_index  # noqa: E402
+from triordinal.scoped_dictionary.html import parse_html                    # noqa: E402
+from triordinal.scoped_dictionary.model import HEADER, TAIL, build_view, path, scope  # noqa: E402
 
 DATA = Path(__file__).resolve().parent / "data"
 
@@ -21,7 +21,7 @@ def toy_tokenize(text):
 
 def random_dictionary(seed, n=60):
     rnd = random.Random(seed)
-    sd = StructuredDictionary()
+    sd = ScopedDictionary()
     tokens = [sd.open_context(), sd.open_context()]
     for i in range(n):
         t = sd.add(rnd.choice(tokens), {1: " ".join(f"w{rnd.randrange(9)}" for _ in range(rnd.randrange(0, 4)))})
@@ -121,7 +121,7 @@ class TestModelView(unittest.TestCase):
             full.with_tail([1], sees=[10 ** 30 + 1])
 
     def test_ctg_coordinates_come_from_the_id(self):
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         c = sd.open_context()
         a = sd.add(c, {1: "a"})
         b = sd.add(a, {1: "b"})
@@ -140,7 +140,7 @@ class TestModelView(unittest.TestCase):
         among other contexts, and in a different selection containing its ancestors."""
         html = (DATA / "Test.3.html").read_text(encoding="utf-8")
         alone = parse_html(html, context=4)
-        other = StructuredDictionary()
+        other = ScopedDictionary()
         parse_html((DATA / "Test.1.html").read_text(encoding="utf-8"), other, context=0)
         parse_html((DATA / "Test.4.html").read_text(encoding="utf-8"), other, context=2)
         merged = parse_html(html, other, context=4)

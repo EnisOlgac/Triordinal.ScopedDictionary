@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Triordinal.StructuredDictionary;
+namespace Triordinal.ScopedDictionary;
 
 public enum HtmlEventKind { Start, End, Data }
 

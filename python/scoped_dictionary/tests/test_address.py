@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from triordinal.structured_dictionary import (  # noqa: E402
+from triordinal.scoped_dictionary import (  # noqa: E402
     ROOT, address_of, cell, child_of, decode, depth, exponent_of, is_active, next_exponent,
     parent_of, roots, value,
 )

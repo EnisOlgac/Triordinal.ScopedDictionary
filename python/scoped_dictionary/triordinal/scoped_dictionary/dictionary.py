@@ -1,4 +1,4 @@
-"""StructuredDictionary: tokens with CTG identities, their structure kept by Triordinal DTree.
+"""ScopedDictionary: tokens with CTG identities, their structure kept by Triordinal DTree.
 
 Tokens
 ------
@@ -33,7 +33,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional
 
 from triordinal.dtree import DTree
 
-from triordinal.structured_dictionary.address import (
+from triordinal.scoped_dictionary.address import (
     ROOT, cell as cell_integer, child_of, decode, is_active, next_exponent, parent_of,
 )
 
@@ -50,11 +50,11 @@ class _Token:
         self.defs: Dict[str, Any] = {}
 
 
-class StructuredDictionary:
+class ScopedDictionary:
     """Tokens with CTG ids, structured by a Triordinal DTree (see the module docstring)."""
 
     def __init__(self, positions: str = "rational") -> None:
-        self._tree = DTree("StructuredDictionary", positions)
+        self._tree = DTree("ScopedDictionary", positions)
         self._tokens: Dict[int, _Token] = {}
         self._root: Optional[_Token] = None          # the CTG root 1, created with the first context
         self._root_last = 0                           # exponent of the last context allocated
@@ -284,7 +284,7 @@ class StructuredDictionary:
     # -- portable form ----------------------------------------------------------------------------
     def to_dict(self) -> Dict[str, Any]:
         """A JSON-ready form. Ids are written as decimal strings (they can exceed 64 bits)."""
-        out = {"format": "triordinal.structured_dictionary/1", "root_last": self._root_last,
+        out = {"format": "triordinal.scoped_dictionary/1", "root_last": self._root_last,
                "retired": {str(t): last for t, last in self._retired.items()}, "tokens": []}
         for t in self.reading_order():
             tok = self._tokens[t]
@@ -298,9 +298,9 @@ class StructuredDictionary:
         return out
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any], positions: str = "rational") -> "StructuredDictionary":
-        if data.get("format") != "triordinal.structured_dictionary/1":
-            raise ValueError("not a structured dictionary")
+    def from_dict(cls, data: Dict[str, Any], positions: str = "rational") -> "ScopedDictionary":
+        if data.get("format") != "triordinal.scoped_dictionary/1":
+            raise ValueError("not a scoped dictionary")
         sd = cls(positions)
         for rec in data["tokens"]:                       # reading order: parents come first
             t = int(rec["id"])
@@ -327,4 +327,4 @@ class StructuredDictionary:
         return iter(self.reading_order())
 
     def __repr__(self) -> str:
-        return f"StructuredDictionary({len(self)} tokens, contexts {self.contexts})"
+        return f"ScopedDictionary({len(self)} tokens, contexts {self.contexts})"

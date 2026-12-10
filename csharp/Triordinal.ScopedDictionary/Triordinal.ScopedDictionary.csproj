@@ -4,21 +4,21 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>Triordinal.StructuredDictionary</RootNamespace>
-    <AssemblyName>Triordinal.StructuredDictionary</AssemblyName>
+    <RootNamespace>Triordinal.ScopedDictionary</RootNamespace>
+    <AssemblyName>Triordinal.ScopedDictionary</AssemblyName>
     <Version>0.2.0</Version>
     <Authors>Enis Olgac</Authors>
-    <Description>StructuredDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree.</Description>
+    <Description>ScopedDictionary (part of Triordinal): CTG addresses as the identities of tokens, the structure kept by Triordinal DTree.</Description>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
 
     <!-- NuGet package -->
-    <PackageId>Triordinal.StructuredDictionary</PackageId>
-    <Title>Triordinal.StructuredDictionary</Title>
+    <PackageId>Triordinal.ScopedDictionary</PackageId>
+    <Title>Triordinal.ScopedDictionary</Title>
     <PackageTags>structured-context;canonical-triple-graph;addressing;tokens;directed-tree;data-structure</PackageTags>
-    <PackageProjectUrl>https://github.com/EnisOlgac/Triordinal.StructuredDictionary</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/EnisOlgac/Triordinal.StructuredDictionary</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/EnisOlgac/Triordinal.ScopedDictionary</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/EnisOlgac/Triordinal.ScopedDictionary</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Copyright>Copyright (c) Enis Olgac</Copyright>
   </PropertyGroup>

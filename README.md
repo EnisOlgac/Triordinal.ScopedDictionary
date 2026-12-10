@@ -1,6 +1,6 @@
-# Triordinal.StructuredDictionary
+# Triordinal.ScopedDictionary
 
-StructuredDictionary gives every token of a context an identity in the Canonical Triple-Graph
+ScopedDictionary gives every token of a context an identity in the Canonical Triple-Graph
 (CTG) and keeps the structure of the context in [Triordinal DTree](https://github.com/EnisOlgac/Triordinal).
 
 - **Identity.** A token is a node with a CTG address: the nested pair (parent address, exponent),
@@ -20,9 +20,9 @@ StructuredDictionary gives every token of a context an identity in the Canonical
 Status: pre-release. Version 0.2.0: the address layer and the dictionary, in Python and C#.
 
 ```python
-from triordinal.structured_dictionary import StructuredDictionary
+from triordinal.scoped_dictionary import ScopedDictionary
 
-sd = StructuredDictionary()
+sd = ScopedDictionary()
 doc = sd.open_context()                  # 5: context number 0, the same id in every instance
 html = sd.add(doc, {1: "html"})          # 13, its text in cell 1: the integer 26
 body = sd.add(html, {1: "body"})         # 17
@@ -36,12 +36,12 @@ sd[34]                                   # "body": cell 1 of 17
 
 | | Python (PyPI, import) | NuGet (namespace) | Depends on |
 |---|---|---|---|
-| StructuredDictionary | triordinal-structured-dictionary (triordinal.structured_dictionary) | Triordinal.StructuredDictionary (Triordinal.StructuredDictionary) | Triordinal DTree, DList |
+| ScopedDictionary | triordinal-scoped-dictionary (triordinal.scoped_dictionary) | Triordinal.ScopedDictionary (Triordinal.ScopedDictionary) | Triordinal DTree, DList |
 
 ## Tests
 
 ```
-cd python/structured_dictionary
+cd python/scoped_dictionary
 python -m unittest discover -s tests -v
 ```
 
@@ -52,7 +52,7 @@ preprint, Zenodo, 2026, https://doi.org/10.5281/zenodo.17909390.
 
 ## License
 
-StructuredDictionary is dual-licensed:
+ScopedDictionary is dual-licensed:
 
 - under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0), or
 - under a commercial license for use outside the terms of the AGPL, for example in closed-source

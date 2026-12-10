@@ -2,20 +2,20 @@ using System.Numerics;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Triordinal.StructuredDictionary;
+namespace Triordinal.ScopedDictionary;
 
-/// <summary>A parsed document: its context in a StructuredDictionary, its tags and its attribute
-/// index. Mirrors triordinal.structured_dictionary.html.HTMLDocument (Python).</summary>
+/// <summary>A parsed document: its context in a ScopedDictionary, its tags and its attribute
+/// index. Mirrors triordinal.scoped_dictionary.html.HTMLDocument (Python).</summary>
 public sealed class HtmlDocument
 {
-    internal HtmlDocument(StructuredDictionary sd, BigInteger root)
+    internal HtmlDocument(ScopedDictionary sd, BigInteger root)
     {
         Sd = sd;
         Root = root;
         Tags[root] = "root";
     }
 
-    public StructuredDictionary Sd { get; }
+    public ScopedDictionary Sd { get; }
     public BigInteger Root { get; }
     public Dictionary<BigInteger, string> Tags { get; } = new();
     public Dictionary<(string Key, string Value), List<BigInteger>> Xref { get; } = new();
@@ -48,8 +48,8 @@ public sealed class HtmlDocument
 }
 
 /// <summary>
-/// HTML front end: a port of Enis Olgac's Structured.Dictionary parser onto StructuredDictionary,
-/// the same as triordinal.structured_dictionary.html (Python). Structural tags become tokens,
+/// HTML front end: a port of Enis Olgac's Structured.Dictionary parser onto ScopedDictionary,
+/// the same as triordinal.scoped_dictionary.html (Python). Structural tags become tokens,
 /// inline tags stay in the text, void tags are tokens without children, implicit closing as in the
 /// original; text in cell 1, attributes as "name/value" in cells 2, 3, ….
 /// </summary>
@@ -98,9 +98,9 @@ public static class HtmlFrontEnd
 
     /// <summary>Parse html into a new context of sd (a new dictionary if null); context is the
     /// context number (null: the next free one).</summary>
-    public static HtmlDocument Parse(string html, StructuredDictionary? sd = null, int? context = null)
+    public static HtmlDocument Parse(string html, ScopedDictionary? sd = null, int? context = null)
     {
-        sd ??= new StructuredDictionary();
+        sd ??= new ScopedDictionary();
         var doc = new HtmlDocument(sd, sd.OpenContext(context));
         var stack = new List<(BigInteger Token, string Tag)> { (doc.Root, "root") };
         var text = new Dictionary<BigInteger, StringBuilder>();

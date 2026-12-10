@@ -1,6 +1,6 @@
-// Tests for the CTG address layer; the same cases as python/structured_dictionary/tests.
+// Tests for the CTG address layer; the same cases as python/scoped_dictionary/tests.
 using System.Numerics;
-using Triordinal.StructuredDictionary;
+using Triordinal.ScopedDictionary;
 
 int failures = 0;
 void Check(bool ok, string what)
@@ -67,20 +67,20 @@ Throws(() => Ctg.ChildOf(5, 2), "odd exponents only for 5");
 Throws(() => Ctg.ChildOf(1, 2), "the excluded self-loop");
 Throws(() => Ctg.ParentOf(1), "the root has no parent");
 
-// ---- StructuredDictionary ----------------------------------------------------------------
+// ---- ScopedDictionary ----------------------------------------------------------------
 
 // contexts
 {
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     Check(sd.OpenContext() == 5 && sd.OpenContext() == 85 && sd.OpenContext() == 341, "contexts 5, 85, 341");
-    var sd2 = new StructuredDictionary();
+    var sd2 = new ScopedDictionary();
     Check(sd2.OpenContext(2) == 341 && sd2.OpenContext() == 5461, "context numbers");
     try { sd2.OpenContext(2); Check(false, "context opened twice"); } catch (ArgumentException) { }
 }
 
 // Structured.Dictionary's example: html 13 under 5, body 17, h1 11, 181, 725
 {
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var doc = sd.OpenContext();
     var html = sd.Add(doc, new Dictionary<int, object?> { [1] = "html" });
     var body = sd.Add(html, new Dictionary<int, object?> { [1] = "body" });
@@ -93,7 +93,7 @@ Throws(() => Ctg.ParentOf(1), "the root has no parent");
 
 // inherited lookup, moves keep ids
 {
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var c = sd.OpenContext();
     var ta = sd.Add(c);
     var b = sd.Add(ta);
@@ -109,7 +109,7 @@ Throws(() => Ctg.ParentOf(1), "the root has no parent");
 
 // a reopened context does not reuse ids
 {
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var c = sd.OpenContext(0);
     var first = Enumerable.Range(0, 3).Select(_ => sd.Add(c)).ToList();
     sd.Delete(c);
@@ -122,7 +122,7 @@ Throws(() => Ctg.ParentOf(1), "the root has no parent");
 for (int seed = 0; seed < 30; seed++)
 {
     var rnd = new Random(seed);
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var contexts = new List<BigInteger>();
     var parent = new Dictionary<BigInteger, BigInteger?>();
     var kids = new Dictionary<BigInteger, List<BigInteger>>();
@@ -229,16 +229,16 @@ for (int seed = 0; seed < 30; seed++)
     }
 }
 
-// ---- HTML front end: the same as the original parser (python/structured_dictionary/tests/data) --------
+// ---- HTML front end: the same as the original parser (python/scoped_dictionary/tests/data) --------
 
 {
     var dir = new DirectoryInfo(AppContext.BaseDirectory);
-    while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data", "golden.json")))
+    while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "python", "scoped_dictionary", "tests", "data", "golden.json")))
         dir = dir.Parent;
     if (dir is null) Check(false, "golden.json not found above " + AppContext.BaseDirectory);
     else
     {
-        var dataDir = Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data");
+        var dataDir = Path.Combine(dir.FullName, "python", "scoped_dictionary", "tests", "data");
         using var golden = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(dataDir, "golden.json")));
         foreach (var entry in golden.RootElement.EnumerateObject())
         {
@@ -280,7 +280,7 @@ for (int seed = 0; seed < 30; seed++)
         Check(d4.Sd.CommonAncestor(items) == d4.Sd.Parent(items[0]), "common ancestor of the items");
 
         // two documents in one dictionary; context numbers give the same ids in a fresh one
-        var shared = new StructuredDictionary();
+        var shared = new ScopedDictionary();
         var t1 = File.ReadAllText(Path.Combine(dataDir, "Test.1.html"));
         var da = HtmlFrontEnd.Parse(t1, shared);
         var db = HtmlFrontEnd.Parse(t1, shared);
@@ -300,7 +300,7 @@ static List<int> ToyTokenize(string text) =>
 for (int seed = 0; seed < 25; seed++)
 {
     var rnd = new Random(seed);
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var all = new List<BigInteger> { sd.OpenContext(), sd.OpenContext() };
     for (int i = 0; i < 60; i++)
     {
@@ -346,7 +346,7 @@ for (int seed = 0; seed < 25; seed++)
 for (int seed = 0; seed < 15; seed++)
 {
     var rnd = new Random(100 + seed);
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var all = new List<BigInteger> { sd.OpenContext(), sd.OpenContext() };
     for (int i = 0; i < 60; i++)
         all.Add(sd.Add(all[rnd.Next(all.Count)], new Dictionary<int, object?> { [1] = $"w{rnd.Next(9)} w{rnd.Next(9)}" }));
@@ -372,7 +372,7 @@ foreach (var scheme in new[] { PositionScheme.Tree, PositionScheme.Block })
     for (int seed = 0; seed < 15; seed++)
     {
         var rnd = new Random(200 + seed);
-        var sd = new StructuredDictionary();
+        var sd = new ScopedDictionary();
         var all = new List<BigInteger> { sd.OpenContext(), sd.OpenContext() };
         for (int i = 0; i < 60; i++)
             all.Add(sd.Add(all[rnd.Next(all.Count)], new Dictionary<int, object?> { [1] = $"w{rnd.Next(9)} w{rnd.Next(9)}" }));
@@ -402,7 +402,7 @@ foreach (var scheme in new[] { PositionScheme.Tree, PositionScheme.Block })
 
 // CTG coordinates come from the id
 {
-    var sd = new StructuredDictionary();
+    var sd = new ScopedDictionary();
     var c = sd.OpenContext();
     var ta = sd.Add(c, new Dictionary<int, object?> { [1] = "a" });
     var tb = sd.Add(ta, new Dictionary<int, object?> { [1] = "b" });
@@ -417,14 +417,14 @@ foreach (var scheme in new[] { PositionScheme.Tree, PositionScheme.Block })
 // the cache signature of every token is the same in another dictionary and another selection
 {
     var dir = new DirectoryInfo(AppContext.BaseDirectory);
-    while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data", "golden.json")))
+    while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "python", "scoped_dictionary", "tests", "data", "golden.json")))
         dir = dir.Parent;
     if (dir is not null)
     {
-        var dataDir = Path.Combine(dir.FullName, "python", "structured_dictionary", "tests", "data");
+        var dataDir = Path.Combine(dir.FullName, "python", "scoped_dictionary", "tests", "data");
         string Read(string f) => File.ReadAllText(Path.Combine(dataDir, f));
         var alone = HtmlFrontEnd.Parse(Read("Test.3.html"), context: 4);
-        var other = new StructuredDictionary();
+        var other = new ScopedDictionary();
         HtmlFrontEnd.Parse(Read("Test.1.html"), other, 0);
         HtmlFrontEnd.Parse(Read("Test.4.html"), other, 2);
         var merged = HtmlFrontEnd.Parse(Read("Test.3.html"), other, 4);

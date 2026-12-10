@@ -1,12 +1,12 @@
 using System.Numerics;
 
-namespace Triordinal.StructuredDictionary;
+namespace Triordinal.ScopedDictionary;
 
 /// <summary>
 /// The Canonical Triple-Graph on the odd integers (E. Olgac, preprint, Zenodo, 2026,
 /// https://doi.org/10.5281/zenodo.17909390). For an active m (odd, not divisible by 3) and an
 /// admissible exponent v, e(m, v) = (2^v m − 1) / 3 is a child of m; the parent of an odd n ≠ 1 is
-/// (3n + 1) &gt;&gt; tzcnt(3n + 1). Mirrors triordinal.structured_dictionary.address (Python).
+/// (3n + 1) &gt;&gt; tzcnt(3n + 1). Mirrors triordinal.scoped_dictionary.address (Python).
 /// </summary>
 public static class Ctg
 {

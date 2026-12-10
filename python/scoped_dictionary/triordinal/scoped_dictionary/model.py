@@ -1,4 +1,4 @@
-"""Model interface: tokens of a StructuredDictionary as the input of a language model.
+"""Model interface: tokens of a ScopedDictionary as the input of a language model.
 
 A selection of dictionary tokens becomes a *view*: each dictionary token is a *segment*, whose text
 is split into model tokens by any tokenizer (a function text -> list of ids). The view gives
@@ -33,8 +33,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, List, Optional, Sequence
 
-from triordinal.structured_dictionary.address import address_of, block_index, depth as address_depth
-from triordinal.structured_dictionary.dictionary import StructuredDictionary
+from triordinal.scoped_dictionary.address import address_of, block_index, depth as address_depth
+from triordinal.scoped_dictionary.dictionary import ScopedDictionary
 
 Tokenize = Callable[[str], List[int]]
 
@@ -130,7 +130,7 @@ class ModelView:
         return [s.token for s in self.segments]
 
 
-def _text_of(sd: StructuredDictionary) -> Callable[[int], str]:
+def _text_of(sd: ScopedDictionary) -> Callable[[int], str]:
     def text(t: int) -> str:
         v = sd.cell(t, 1)
         return "" if v is None else str(v)
@@ -140,7 +140,7 @@ def _text_of(sd: StructuredDictionary) -> Callable[[int], str]:
 POSITION_SCHEMES = ("tree", "block")
 
 
-def build_view(sd: StructuredDictionary, tokens: Iterable[int], tokenize: Tokenize,
+def build_view(sd: ScopedDictionary, tokens: Iterable[int], tokenize: Tokenize,
                header: Sequence[int] = (), text: Optional[Callable[[int], str]] = None,
                separator: str = "", positions: str = "tree", gap: int = 64) -> ModelView:
     """The view of the selected ``tokens`` (any order; duplicates ignored). The text of a token
@@ -188,7 +188,7 @@ def build_view(sd: StructuredDictionary, tokens: Iterable[int], tokenize: Tokeni
 
 # -- selections ------------------------------------------------------------------------------------
 
-def scope(sd: StructuredDictionary, t: int) -> List[int]:
+def scope(sd: ScopedDictionary, t: int) -> List[int]:
     """t's ancestors within its context and t's subtree, in reading order (structctx's
     scope_set): what a question about t needs."""
     up, p = [], sd.parent(t)
@@ -198,7 +198,7 @@ def scope(sd: StructuredDictionary, t: int) -> List[int]:
     return up[::-1] + sd.subtree(t)
 
 
-def path(sd: StructuredDictionary, t: int) -> List[int]:
+def path(sd: ScopedDictionary, t: int) -> List[int]:
     """t and its ancestors within its context, top first."""
     out = [t]
     p = sd.parent(t)

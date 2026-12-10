@@ -8,8 +8,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from triordinal.structured_dictionary import StructuredDictionary  # noqa: E402
-from triordinal.structured_dictionary.html import parse_html       # noqa: E402
+from triordinal.scoped_dictionary import ScopedDictionary  # noqa: E402
+from triordinal.scoped_dictionary.html import parse_html       # noqa: E402
 
 DATA = Path(__file__).resolve().parent / "data"
 GOLDEN = json.loads((DATA / "golden.json").read_text(encoding="utf-8"))
@@ -46,7 +46,7 @@ class TestHTML(unittest.TestCase):
         self.assertIsNone(doc.text(main))                               # the div has no text of its own
 
     def test_two_documents_in_one_dictionary(self):
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         a = parse_html((DATA / "Test.1.html").read_text(encoding="utf-8"), sd)
         b = parse_html((DATA / "Test.1.html").read_text(encoding="utf-8"), sd)
         self.assertEqual((a.root, b.root), (5, 85))

@@ -1,6 +1,6 @@
-"""HTML front end: an HTML document as a context of a StructuredDictionary.
+"""HTML front end: an HTML document as a context of a ScopedDictionary.
 
-A port of Enis Olgac's Structured.Dictionary parser (ctg_parser.py) onto StructuredDictionary;
+A port of Enis Olgac's Structured.Dictionary parser (ctg_parser.py) onto ScopedDictionary;
 for the same document it gives the same ids, the same tree and the same cell contents.
 
 - Structural tags (html, body, div, p, ...) become tokens, as the last child of the open element.
@@ -21,7 +21,7 @@ import re
 from html.parser import HTMLParser
 from typing import Dict, List, Optional, Tuple
 
-from triordinal.structured_dictionary.dictionary import StructuredDictionary
+from triordinal.scoped_dictionary.dictionary import ScopedDictionary
 
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -63,9 +63,9 @@ def normalize_text(text: str) -> str:
 
 
 class HTMLDocument:
-    """A parsed document: its context in a StructuredDictionary and its tags and attribute index."""
+    """A parsed document: its context in a ScopedDictionary and its tags and attribute index."""
 
-    def __init__(self, sd: StructuredDictionary, root: int) -> None:
+    def __init__(self, sd: ScopedDictionary, root: int) -> None:
         self.sd = sd
         self.root = root
         self.tags: Dict[int, str] = {root: "root"}
@@ -171,11 +171,11 @@ class _Parser(HTMLParser):
             self._append(s)
 
 
-def parse_html(html: str, sd: Optional[StructuredDictionary] = None,
+def parse_html(html: str, sd: Optional[ScopedDictionary] = None,
                context: Optional[int] = None) -> HTMLDocument:
     """Parse ``html`` into a new context of ``sd`` (a new dictionary if None); ``context`` is the
     context number (None: the next free one)."""
-    sd = StructuredDictionary() if sd is None else sd
+    sd = ScopedDictionary() if sd is None else sd
     doc = HTMLDocument(sd, sd.open_context(context))
     p = _Parser(doc)
     p.feed(html)

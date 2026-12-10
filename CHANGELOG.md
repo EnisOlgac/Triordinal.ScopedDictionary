@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Renamed from StructuredDictionary to ScopedDictionary: repository Triordinal.ScopedDictionary,
+  PyPI `triordinal-scoped-dictionary` (import `triordinal.scoped_dictionary`), NuGet
+  `Triordinal.ScopedDictionary`, class `ScopedDictionary` (Python and C#). The entries below use the
+  new names; versions 0.1.0 and 0.2.0 were named StructuredDictionary.
 - Model interface: a scoped tail, `with_tail(ids, sees=...)` (C# `WithTail(ids, sees)`): the
   question sees only the header, the named segments (e.g. `path` or `scope` of a token) and
   itself; its positions continue after the furthest of them, so the answer is the same as with a
@@ -20,7 +24,7 @@
 - Cache property tested: a token's visible segments, model tokens and positions are the same in
   another dictionary where its context was built among other contexts, and in another selection.
 - Address layer: `block_index` (C# `Ctg.BlockIndex`), the paper's j.
-- HTML front end (Python `parse_html`, C# `HtmlFrontEnd.Parse`): a document becomes a context of a StructuredDictionary,
+- HTML front end (Python `parse_html`, C# `HtmlFrontEnd.Parse`): a document becomes a context of a ScopedDictionary,
   a port of Enis Olgac's Structured.Dictionary parser—structural tags become tokens, inline tags
   stay in the text, void tags are tokens without children, implicit closing as in the original;
   text in cell 1 (2t), attributes as "name/value" in cells 2, 3, … (4t, 8t, …); tags and an
@@ -29,11 +33,11 @@
   complete document (checked, as a Python model with the same loops, against html.parser on the
   samples and 20,000 generated documents); character references by WebUtility.HtmlDecode.
 - Tests (both languages): for four sample documents the same ids, tree, cells and index as the
-  original parser (python/structured_dictionary/tests/data/golden.json, written by make_golden.py
+  original parser (python/scoped_dictionary/tests/data/golden.json, written by make_golden.py
   from the original).
 
 ## 0.2.0
-- StructuredDictionary (Python and C#): contexts (5, 85, 341, … by context number, equal in every
+- ScopedDictionary (Python and C#): contexts (5, 85, 341, … by context number, equal in every
   instance), tokens with CTG ids allocated in their parent's block (never reused, also after
   deletions and after reopening a context), pillar cells (2^e·t), definitions with inherited
   lookup, structure by Triordinal DTree (parent, children, depth, ancestor test, common ancestor

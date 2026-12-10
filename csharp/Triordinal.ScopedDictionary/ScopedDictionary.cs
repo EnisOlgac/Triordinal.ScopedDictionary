@@ -1,15 +1,15 @@
 using System.Numerics;
 using DirectedTrees;
 
-namespace Triordinal.StructuredDictionary;
+namespace Triordinal.ScopedDictionary;
 
 /// <summary>
 /// Tokens with CTG ids, their structure kept by a Triordinal DTree. Mirrors
-/// triordinal.structured_dictionary.dictionary (Python); see its docstring for the design.
+/// triordinal.scoped_dictionary.dictionary (Python); see its docstring for the design.
 /// A token's id is its birth address in the CTG and never changes; the DTree's root is the CTG
 /// root 1, and contexts are its children 5, 85, 341, 5461, … (context numbers 0, 1, 2, 3, …).
 /// </summary>
-public sealed class StructuredDictionary
+public sealed class ScopedDictionary
 {
     sealed class Token
     {
@@ -26,9 +26,9 @@ public sealed class StructuredDictionary
     Token? _root;                                          // the CTG root 1
     int _rootLast;
 
-    public StructuredDictionary(Positions positions = Positions.Rational)
+    public ScopedDictionary(Positions positions = Positions.Rational)
     {
-        _tree = new DirectedTrees.DTree("StructuredDictionary", positions);
+        _tree = new DirectedTrees.DTree("ScopedDictionary", positions);
     }
 
     Token Tok(BigInteger t) =>
@@ -276,5 +276,5 @@ public sealed class StructuredDictionary
     }
 
     public override string ToString() =>
-        $"StructuredDictionary({Count} tokens, contexts [{string.Join(", ", Contexts)}])";
+        $"ScopedDictionary({Count} tokens, contexts [{string.Join(", ", Contexts)}])";
 }

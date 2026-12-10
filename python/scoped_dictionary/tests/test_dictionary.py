@@ -1,4 +1,4 @@
-"""Tests for StructuredDictionary, against a brute-force model of the same operations.
+"""Tests for ScopedDictionary, against a brute-force model of the same operations.
 
 Needs triordinal-dtree (pip install triordinal-dtree).
 """
@@ -11,8 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from triordinal.structured_dictionary import (  # noqa: E402
-    StructuredDictionary, address_of, is_active, parent_of, value,
+from triordinal.scoped_dictionary import (  # noqa: E402
+    ScopedDictionary, address_of, is_active, parent_of, value,
 )
 
 ROOT = 1
@@ -74,20 +74,20 @@ class Model:
         self.parent[t] = p
 
 
-class TestStructuredDictionary(unittest.TestCase):
+class TestScopedDictionary(unittest.TestCase):
     def test_contexts(self):
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         self.assertEqual([sd.open_context(), sd.open_context(), sd.open_context()], [5, 85, 341])
-        sd2 = StructuredDictionary()
+        sd2 = ScopedDictionary()
         self.assertEqual(sd2.open_context(2), 341)           # equal numbers, equal ids
         self.assertEqual(sd2.open_context(), 5461)           # after the highest allocated
         with self.assertRaises(ValueError):
             sd2.open_context(2)
         self.assertEqual(sd.contexts, [5, 85, 341])
 
-    def test_structured_dictionary_example(self):
+    def test_scoped_dictionary_example(self):
         # the same ids as Structured.Dictionary's parser: html 13 under 5, body 17, h1 11, 181, 725
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         doc = sd.open_context()
         html = sd.add(doc, {1: "html"})
         body = sd.add(html, {1: "body"})
@@ -101,7 +101,7 @@ class TestStructuredDictionary(unittest.TestCase):
             sd[4 * 11]                                       # no cell 2 at 11
 
     def test_lookup(self):
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         c = sd.open_context()
         a = sd.add(c)
         b = sd.add(a)
@@ -120,7 +120,7 @@ class TestStructuredDictionary(unittest.TestCase):
         self.assertEqual(sd.parent(x), a)
 
     def test_reopened_context_does_not_reuse_ids(self):
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         c = sd.open_context(0)
         first = [sd.add(c) for _ in range(3)]
         sd.delete(c)
@@ -129,7 +129,7 @@ class TestStructuredDictionary(unittest.TestCase):
         self.assertFalse(set(first) & set(again))
 
     def test_portable_form(self):
-        sd = StructuredDictionary()
+        sd = ScopedDictionary()
         c = sd.open_context()
         a = sd.add(c, {1: "text", 2: "id/main"})
         b = sd.add(a)
@@ -140,7 +140,7 @@ class TestStructuredDictionary(unittest.TestCase):
         sd.add(d)
         sd.delete(d)
         data = json.loads(json.dumps(sd.to_dict()))
-        sd2 = StructuredDictionary.from_dict(data)
+        sd2 = ScopedDictionary.from_dict(data)
         self.assertEqual(sd2.reading_order(), sd.reading_order())
         self.assertEqual(sd2.to_dict(), sd.to_dict())
         self.assertEqual(sd2.add(a), sd.add(a))              # allocation continues the same way
@@ -153,7 +153,7 @@ class TestStructuredDictionary(unittest.TestCase):
 
     def _random_run(self, seed, steps):
         rnd = random.Random(seed)
-        sd, m = StructuredDictionary(), Model()
+        sd, m = ScopedDictionary(), Model()
         born = {}                                            # id -> parent at creation
         ever = set()
         for step in range(steps):

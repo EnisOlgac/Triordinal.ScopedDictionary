@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Triordinal.StructuredDictionary: CTG Addresses for Tokens with the Structure Kept by Triordinal DTree"
+title: "Triordinal.ScopedDictionary: CTG Addresses for Tokens with the Structure Kept by Triordinal DTree"
 type: software
 authors:
   - family-names: Olgac
     given-names: Enis
     email: enis@digraphs.info
     orcid: "https://orcid.org/0009-0009-7560-6107"
-repository-code: "https://github.com/EnisOlgac/Triordinal.StructuredDictionary"
+repository-code: "https://github.com/EnisOlgac/Triordinal.ScopedDictionary"
 license: AGPL-3.0-only
 version: "0.2.0"
 keywords:
