@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (December 11, 2026)
+Documentation only; the code is unchanged from 1.0.0.
+- The package README (the PyPI page) says what the package is good for, with the results of the
+  experiments and a link to them: focus, questions asked structurally, work done once, rules and
+  "none" decided by the structure, answers with their derivation.
+- The repository's showcases now include runs 10 (widening the scope) and 11 (filling the blanks of
+  a template), described in showcases/EXPERIMENTS.md; they are not part of the packages.
+
 ## 1.0.1 (December 11, 2026)
 Documentation only; the code is unchanged from 1.0.0.
 - A description of what ScopedDictionary is good for: the README's opening, "What it is good for" and

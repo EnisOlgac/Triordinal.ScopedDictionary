@@ -18,7 +18,7 @@ For a language model, it builds exactly the view a question needs: only the rele
 
 Every piece is a token whose id is a node of the Canonical Triple-Graph (CTG), a fixed structure on the odd integers, so ids are the same in every instance. What contains what is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal). What belongs to a token (its text, its attributes, other data) is stored at integers derived from its id, and definitions are inherited down the structure. A selection of tokens becomes model input whose attention and positions depend only on each token's ancestry, which is why a token's cached keys and values can be reused in every context that contains it. The sections below describe each part.
 
-Version 1.0.1, in Python and C#.
+Version 1.0.2, in Python and C#.
 
 ## Identity: CTG ids
 

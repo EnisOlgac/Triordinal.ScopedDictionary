@@ -6,7 +6,19 @@ ScopedDictionary keeps structured context in order: the sections of a document, 
 
 For a language model, it builds exactly the view a question needs: only the relevant pieces, in order, with their context. The model's work on a piece is computed once and reused wherever that piece appears. The structure is kept by [Triordinal DTree](https://github.com/EnisOlgac/Triordinal), the names are ids in the Canonical Triple-Graph.
 
-Version 1.0.1. A full description, the API at a glance and the experiments are in the [repository](https://github.com/EnisOlgac/Triordinal.ScopedDictionary).
+## What it is good for
+
+What a small model (Qwen2.5-0.5B, used as it is, on synthetic registers) did with the views this package builds, in the [experiments](https://github.com/EnisOlgac/Triordinal.ScopedDictionary/blob/main/showcases/EXPERIMENTS.md):
+
+- **Focus.** Shown only the path that answers a question, the model chose the right answer in 0.90 of 90 questions; shown its register as flat text, in 0.36, and all four registers, in 0.24 (chance 0.25).
+- **Questions asked structurally.** With each question cut at the nearest definition, and questions across several branches split into one per branch and joined by the dictionary, all 90 answers were right, with large margins.
+- **Work done once.** Pieces processed apart and reused by their ids gave the same scores as processing the combined context in one pass, at a fraction of the time (about 3 s instead of about 220 s per question on a CPU).
+- **Rules and "none" by the structure.** Where an answer lies outside the first scope, the dictionary widened the scope step by step and decided by itself when none exists; with the view cut to what it had found, all 140 answers were right. Left to decide alone, the model never concluded that nothing exists.
+- **Answers with their derivation.** Templates with several blanks were filled by walking the structure and reading only the bound pieces: 139 of 140 right, each with the record of how it was found.
+
+The experiments' limits (one small model, synthetic data) are stated with them.
+
+Version 1.0.2. A full description and the API at a glance are in the [repository](https://github.com/EnisOlgac/Triordinal.ScopedDictionary).
 
 ```python
 from triordinal.scoped_dictionary import ROOT, child_of, next_exponent, parent_of, roots, value
