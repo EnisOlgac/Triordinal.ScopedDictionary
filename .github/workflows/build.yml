@@ -49,6 +49,6 @@ jobs:
       - name: Dry runs
         working-directory: showcases
         run: |
-          for s in run_sd_cache run_sd_sets run_sd_attr run_sd_addr run_sd_extract; do
+          for s in run_sd_cache run_sd_sets run_sd_attr run_sd_addr run_sd_extract run_sd_expand run_sd_walk; do
             echo "== $s"; python $s.py --dry > /dev/null || exit 1
           done
