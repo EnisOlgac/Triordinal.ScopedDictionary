@@ -130,6 +130,33 @@ Here the model builds the structure. For every note it answers two questions: wh
 
 Asked one note at a time, the model rebuilt the registers so that every data question came out exact; its few errors (the top group, which no group contains) had small margins, while right answers had large ones. Where a nearby note or a sentence in the note itself offered a group or a team close to the one asked for, the model took it, mostly with a confident margin.
 
+## Run 10: widening the scope from inner to outer
+
+Some questions have no answer in their first scope. The team table gets two shared attributes, a site and a region, and two that only some teams have: an escalation contact (two teams) and a safety officer (one team). The rule: a team's own person, or else one of a team at the same site, or else one of a team in the same region. The scope grows by "or": S0 is the case's team, S1 adds the teams at the same site, S2 the teams in the same region. For safety officers, no team in region North has one: there the answer is that none exists. 140 questions: 70 for contacts, 70 for safety officers.
+
+| Condition | Contacts right | Safety officers right |
+|---|---|---|
+| `expand`: the dictionary stops at the first scope where the cell exists; the model reads that scope | 52/70 (region 6/24) | 40/70 (site 0/6, region 0/24) |
+| `expand+cut`: as `expand`, but the view is cut to the binding: the case's path, the holding team and its one sentence | **70/70** | **70/70** |
+| `steps`: the model is asked at S0, S1, S2 and stops at its first answer that is not `none` | 20/70 | 11/70 |
+| `first`: S0 only | 20/70 | 11/70 |
+| `all`: the whole table with the rule | 7/70 | 0/70 |
+
+The dictionary found the right scope for all 140 questions, and answered the 29 questions with no safety officer by the structure alone. When the model was left to decide when to widen the scope (`steps`), it never answered `none`: it named the own team's lead at S0, and named a person for all 29 questions where none exists. In the widened scope the model often chose a person of a neighbouring team, a lead (Nadia Okafor, 18 of the wrong contacts) or the other attribute of the right team (the escalation contact asked as safety officer). Cut to the binding, every answer was right, the right person ahead of the second option by at least 4.18 in log-probability. Each step of the expansion added 68 to 79 cached tokens; a flat prompt processes 309 to 388 tokens again at each step.
+
+## Run 11: filling the blanks of a template
+
+Run 10's data and questions, each turned into a template with four blanks, filled in a fixed order: the team that handles the case (?T), the team whose person stands in (?H), the person (?P) and the site of ?H (?S). ?T is found by walking up the case's ancestry to the group that names the team. ?H is found by a navigated search in the team table, one ring at a time (own team, site, region): a team's block is entered only if the team belongs to the new ring and has the role's cell, and no team is searched twice. ?P and ?S are read by the model, each from its own view cut to the binding; for comparison also from the whole scope where ?H was found. Every move is recorded, so each answer comes with its derivation.
+
+| Blank | From the binding | From the whole scope |
+|---|---|---|
+| ?P, contacts | **70/70** (lead at least 4.18) | 52/70 |
+| ?S, contacts | **70/70** (lead at least 0.72) | 29/70 |
+| ?P, safety officers | **70/70** (lead at least 4.20) | 40/70 |
+| ?S, safety officers | **69/70** (lead at least 0.11) | 29/70 |
+
+The one error: for case I2R, whose own team holds the safety officer, the model chose the site Atrium over Beacon by 0.11. From the whole scope it answered Atrium for every site question. The cut views held about 160 tokens, the whole scopes 312 to 338. The walk up took 2.8 steps on average; the navigated search visited 19.6 vertices of the table on average, against 40 for a walk over all of it.
+
 ## Summary
 
 | Ability | Flat context | ScopedDictionary | Run |
@@ -146,6 +173,8 @@ Asked one note at a time, the model rebuilt the registers so that every data que
 | Join with a second structure | At chance | Exact hop by hop | 7 |
 | Translate a question into an address | — | The asked attribute mostly found; refusing a question that does not fit is not reliable | 8 |
 | Build the structure from prose | — | Exact when asked one note at a time; not with several notes in view | 9 |
+| Widen the scope until an answer exists, or conclude that none does | The model never concludes `none` | The dictionary finds the scope and decides "none exists"; read from the binding, exact | 10 |
+| Fill a template with several blanks | — | 139 of 140 templates, each with its derivation | 11 |
 
 ## Lessons learned
 
@@ -159,13 +188,15 @@ These lessons hold for the runs above: one small model, used as it is, on synthe
 6. **Wording matters even when the structure is the same.** One paraphrase turned a right answer into a wrong one (run 5); two phrasings of the same fact gave very different extraction errors (run 9).
 7. **Rules, joins and refusals belong to the structure.** The override rule (`defined_at`), the join through a second structure (dot expressions resolved by arithmetic) and the answer "unknown" for a case that does not exist are exact in the dictionary (runs 3, 7, 8). The model contributes what it does well: reading one note, naming what a question asks for.
 8. **A notation helps the dictionary, not an untrained model.** Asking in dot notation did not help (run 7); without a description the model mapped almost every question to `X.team` (run 8).
+9. **Let the structure bind, and give the model only the binding.** Where the dictionary had found the holding team, the model read the person right from the whole scope in 63 of 111 cases and from the binding in all 111 (run 10; the other 29 questions were answered "none exists" by the structure); the same held for a second blank (run 11). Deciding when to widen a scope, and concluding that nothing exists, was left to the dictionary: the model never concluded it (run 10).
 
 ## What these runs do not show
 
 - One small model, used as it is; no larger model, no training.
 - Synthetic registers with a fixed vocabulary; real documents are less regular.
 - The model still reads the prose, so results depend on the wording (run 5 tests this).
-- In runs 1–8 the structure is given; run 9 builds it from notes of one regular form.
+- In runs 1–8, 10 and 11 the structure is given; run 9 builds it from notes of one regular form.
+- In runs 10 and 11 the scopes come from two shared attributes and the order of the blanks is fixed; other templates and orders are not tested.
 
 ## Reproducing
 
@@ -179,6 +210,8 @@ python run_sd_sets.py      # run 6
 python run_sd_attr.py      # run 7
 python run_sd_addr.py      # run 8
 python run_sd_extract.py   # run 9
+python run_sd_expand.py    # run 10
+python run_sd_walk.py      # run 11
 ```
 
 The scripts use the ScopedDictionary package of this repository (`../python/scoped_dictionary`; `--sd` points elsewhere). `lm.py` holds the model side: loading the model, a pass with a custom attention mask and positions, and processing one segment on top of cached keys and values. Each script has `--dry` (everything except the model; no torch needed) and writes a JSON file and a report to `results/`. The model runs on the CPU by default; set `SD_DEVICE=cuda` (or `mps`, `auto`) to use a GPU.
